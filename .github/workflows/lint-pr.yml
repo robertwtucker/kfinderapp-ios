@@ -1,10 +1,17 @@
 name: Lint PR
 on:
-  pull_request_target:
+  # pull_request (not pull_request_target): the check only reads the PR
+  # title, and GitHub now blocks pull_request_target on public repos by
+  # default.
+  pull_request:
     types:
       - opened
       - edited
       - synchronize
+      - reopened
+
+permissions:
+  pull-requests: read
 
 jobs:
   main:
