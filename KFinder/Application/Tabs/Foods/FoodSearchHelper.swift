@@ -15,6 +15,7 @@ import Services
 
   var query = ""
   var foods: [FoodItem] = []
+  var isSearching = false
 
   var searchTerm: String { query.trimmingCharacters(in: .whitespacesAndNewlines) }
   var isQueryTooShort: Bool { searchTerm.count < Self.minimumQueryLength }
@@ -32,13 +33,18 @@ import Services
     let term = searchTerm
     guard !isQueryTooShort else {
       foods = []
+      isSearching = false
       return
     }
+    // Set before the debounce so "No Results" doesn't flash while waiting.
+    isSearching = true
     do { try await Task.sleep(for: .milliseconds(300)) } catch { return }
     let result = await service.searchFoods(for: term)
     // A canceled or superseded search must not overwrite (or clear) results
-    // for the query the user is looking at now.
+    // for the query the user is looking at now. It also leaves `isSearching`
+    // alone: the newer search owns it.
     guard !Task.isCancelled, term == searchTerm else { return }
     foods = result?.foods?.map(FoodItem.init(from:)) ?? []
+    isSearching = false
   }
 }
