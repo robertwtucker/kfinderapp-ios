@@ -1,0 +1,4 @@
+# Holds FDC_API_KEY. Never commit it.
+.env
+# The repo root ignores .env.*; keep the template tracked.
+!.env.sample

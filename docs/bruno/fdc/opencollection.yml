@@ -1,0 +1,33 @@
+opencollection: 1.0.0
+
+info:
+  name: FoodData Central
+
+request:
+  auth:
+    type: apikey
+    key: X-Api-Key
+    value: "{{apiKey}}"
+    placement: header
+
+docs:
+  content: |-
+    FoodData Central requests used by KFinder. Auth matches the app: the key is
+    sent in the `X-Api-Key` header. (The OpenAPI spec documents the `api_key`
+    query parameter instead; both work.)
+
+    Setup: copy `.env.sample` to `.env`, paste your key, then pick the `FDC`
+    environment.
+
+    Every response carries `X-RateLimit-Limit` / `X-RateLimit-Remaining`; trust
+    those for your key. The default is 1,000/hour. KFinder's production key
+    reports 3,600, likely raised by FDC on request. Exceeding the limit returns
+    429 (JSON) and blocks the key for an hour. `DEMO_KEY` has a much lower limit, per IP. An HTML `400 Bad Request`
+    is not rate limiting (see #127).
+  type: text/markdown
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git

@@ -1,0 +1,38 @@
+info:
+  name: Search (POST)
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/foods/search"
+  body:
+    type: json
+    data: |-
+      {
+        "query": "{{query}}",
+        "dataType": ["Survey (FNDDS)"],
+        "sortBy": "lowercaseDescription.keyword",
+        "sortOrder": "asc",
+        "pageSize": 50
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status is 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: |-
+  Same criteria as "App search", sent as a JSON body (`postFoodsSearch` in the
+  spec). Takes URL encoding of `Survey (FNDDS)` out of the picture.

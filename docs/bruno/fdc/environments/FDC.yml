@@ -1,0 +1,14 @@
+name: FDC
+variables:
+  - name: baseUrl
+    value: https://api.nal.usda.gov/fdc
+    description: ""
+  - name: query
+    value: kale
+    description: ""
+  - name: fdcId
+    value: "2341130"
+    description: ""
+  - name: apiKey
+    value: "{{process.env.FDC_API_KEY}}"
+    description: "Read from .env (git-ignored); see .env.sample"

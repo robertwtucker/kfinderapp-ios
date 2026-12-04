@@ -1,0 +1,35 @@
+info:
+  name: Search (no filters)
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v1/foods/search?query={{query}}&pageSize=25"
+  params:
+    - name: query
+      value: "{{query}}"
+      type: query
+    - name: pageSize
+      value: "25"
+      type: query
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status is 200", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: |-
+  Baseline with only `query` set. If this succeeds while "App search" fails,
+  the app's filters are involved.
