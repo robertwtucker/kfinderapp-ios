@@ -18,6 +18,8 @@ import Testing
 final class SearchStubURLProtocol: URLProtocol, @unchecked Sendable {
   nonisolated(unsafe) static var requestCount = 0
   nonisolated(unsafe) static var onRequest: (@Sendable () -> Void)?
+  // Non-200 statuses are served with FDC's HTML error page as the body.
+  nonisolated(unsafe) static var status = 200
 
   static let body = Data(
     """
@@ -39,10 +41,14 @@ final class SearchStubURLProtocol: URLProtocol, @unchecked Sendable {
     Self.requestCount += 1
     Self.onRequest?()
     let response = HTTPURLResponse(
-      url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!
+      url: request.url!, statusCode: Self.status, httpVersion: nil,
+      headerFields: nil)!
     client?.urlProtocol(
       self, didReceive: response, cacheStoragePolicy: .notAllowed)
-    client?.urlProtocol(self, didLoad: Self.body)
+    client?.urlProtocol(
+      self,
+      didLoad: Self.status == 200
+        ? Self.body : Data("<html>400 Bad Request</html>".utf8))
     client?.urlProtocolDidFinishLoading(self)
   }
 
@@ -62,6 +68,7 @@ struct FoodSearchHelperTests {
   private func makeHelper(query: String) -> FoodSearchHelper {
     SearchStubURLProtocol.requestCount = 0
     SearchStubURLProtocol.onRequest = nil
+    SearchStubURLProtocol.status = 200
     let config = URLSessionConfiguration.ephemeral
     config.protocolClasses = [SearchStubURLProtocol.self]
     let helper = FoodSearchHelper(
@@ -96,6 +103,7 @@ struct FoodSearchHelperTests {
     task.cancel()
     await task.value
     #expect(helper.foods.map(\.name) == ["Existing"])
+    #expect(helper.searchFailed == false)
   }
 
   @Test("response for a replaced query is ignored")
@@ -142,5 +150,45 @@ struct FoodSearchHelperTests {
     }
     await helper.search()
     #expect(helper.isSearching == true)
+  }
+
+  @Test("failed search clears results and reports the failure")
+  func failureReported() async {
+    let helper = makeHelper(query: "kale")
+    SearchStubURLProtocol.status = 400
+    await helper.search()
+    #expect(helper.foods.isEmpty)
+    #expect(helper.searchFailed == true)
+    #expect(helper.isSearching == false)
+  }
+
+  @Test("successful search clears a previous failure")
+  func successClearsFailure() async {
+    let helper = makeHelper(query: "kale")
+    helper.searchFailed = true
+    await helper.search()
+    #expect(helper.searchFailed == false)
+  }
+
+  @Test("short query clears a previous failure")
+  func shortQueryClearsFailure() async {
+    let helper = makeHelper(query: "ka")
+    helper.searchFailed = true
+    await helper.search()
+    #expect(helper.searchFailed == false)
+  }
+
+  @Test("failure for a replaced query is ignored")
+  func staleFailureIgnored() async {
+    let helper = makeHelper(query: "kale")
+    SearchStubURLProtocol.status = 400
+    SearchStubURLProtocol.onRequest = {
+      DispatchQueue.main.sync {
+        MainActor.assumeIsolated { helper.query = "kiwi" }
+      }
+    }
+    await helper.search()
+    #expect(helper.searchFailed == false)
+    #expect(helper.foods.map(\.name) == ["Existing"])
   }
 }

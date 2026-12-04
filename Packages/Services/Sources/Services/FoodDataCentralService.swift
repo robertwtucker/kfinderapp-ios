@@ -31,20 +31,52 @@ public struct FoodDataCentralService {
     self.session = session
   }
 
-  public func searchFoods(for query: String) async -> FoodSearchResult? {
+  // Throws `CancellationError` if the calling task is canceled, otherwise a
+  // `FoodDataCentralError`. Transport and status failures are retried once:
+  // FDC intermittently answers identical requests with an HTML 400, and a
+  // second attempt usually succeeds (#127). Decoding failures aren't retried.
+  public func searchFoods(for query: String) async throws -> FoodSearchResult {
     let request = buildSearchURLRequest(
       with: query.trimmingCharacters(in: [" "]))
+    do {
+      return try await performSearch(request)
+    } catch FoodDataCentralError.transport,
+      FoodDataCentralError.unexpectedStatus(_) {
+      logger.info("searchFoods retrying once")
+      return try await performSearch(request)
+    }
+  }
+
+  private func performSearch(_ request: URLRequest) async throws
+    -> FoodSearchResult {
+    logger.debug("\(request.httpMethod!) \(request.url!)")
+
+    let data: Data
+    let response: URLResponse
+    do {
+      (data, response) = try await session.data(for: request)
+    } catch {
+      if Task.isCancelled || (error as? URLError)?.code == .cancelled {
+        throw CancellationError()
+      }
+      logger.error("searchFoods transport error: \(error, privacy: .public)")
+      throw FoodDataCentralError.transport
+    }
+
+    if let status = (response as? HTTPURLResponse)?.statusCode,
+      !(200..<300).contains(status) {
+      logger.error("searchFoods unexpected status: \(status)")
+      throw FoodDataCentralError.unexpectedStatus(status)
+    }
 
     do {
-      logger.debug("\(request.httpMethod!) \(request.url!)")
-      let (data, _) = try await session.data(for: request)
       let result = try JSONDecoder().decode(FoodSearchResult.self, from: data)
       logger.debug("search returned with \(result.totalHits) hit(s)")
       return result
     } catch {
-      logger.error("\(error, privacy: .public)")
+      logger.error("searchFoods decoding error: \(error, privacy: .public)")
+      throw FoodDataCentralError.decoding
     }
-    return nil
   }
 
   // Re-hydrates a `RecentFood` into a fully-populated `FoodItem` by hitting

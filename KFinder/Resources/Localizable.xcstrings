@@ -165,6 +165,26 @@
         }
       }
     },
+    "foods.search.error.description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FoodData Central couldn’t complete the search. Try again in a moment."
+          }
+        }
+      }
+    },
+    "foods.search.error.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search Unavailable"
+          }
+        }
+      }
+    },
     "foods.search.init" : {
       "localizations" : {
         "en" : {
@@ -181,6 +201,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Food name or keyword(s)"
+          }
+        }
+      }
+    },
+    "foods.search.retry" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try Again"
           }
         }
       }
