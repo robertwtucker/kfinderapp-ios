@@ -19,7 +19,8 @@ struct TestingStatusCardView: View {
   var body: some View {
     @Bindable var testReminder = TestReminderModel(
       reminderManager.reminder,
-      isAccessDenied: reminderManager.isAccessDenied)
+      isAccessDenied: reminderManager.isAccessDenied,
+      isReminderMissing: reminderManager.isReminderMissing)
 
     VStack(alignment: .leading) {
       HStack {
@@ -56,16 +57,15 @@ struct TestingStatusCardView: View {
           CallToActionButtonView(
             label: "testing.status.button.create"
           ) {
-            Task {
-              do {
-                try await reminderManager.setupReminders()
-                if !reminderManager.isAccessDenied {
-                  shouldShowAddView.toggle()
-                }
-              } catch {
-                errorHandling.handle(error: error)
-              }
-            }
+            createReminder()
+          }
+        }
+      case .notFound:
+        CallToActionRowView(text: "testing.status.notfound") {
+          CallToActionButtonView(
+            label: "testing.status.button.create"
+          ) {
+            createReminder()
           }
         }
       case .scheduled:
@@ -74,16 +74,7 @@ struct TestingStatusCardView: View {
             CallToActionButtonView(
               label: "testing.status.button.create"
             ) {
-              Task {
-                do {
-                  try await reminderManager.setupReminders()
-                  if !reminderManager.isAccessDenied {
-                    shouldShowAddView.toggle()
-                  }
-                } catch {
-                  errorHandling.handle(error: error)
-                }
-              }
+              createReminder()
             }
           }
         } else {
@@ -165,6 +156,19 @@ struct TestingStatusCardView: View {
     .task {
       do {
         try await reminderManager.setupReminders()
+      } catch {
+        errorHandling.handle(error: error)
+      }
+    }
+  }
+
+  private func createReminder() {
+    Task {
+      do {
+        try await reminderManager.setupReminders()
+        if !reminderManager.isAccessDenied {
+          shouldShowAddView.toggle()
+        }
       } catch {
         errorHandling.handle(error: error)
       }

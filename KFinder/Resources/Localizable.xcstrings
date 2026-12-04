@@ -744,6 +744,16 @@
         }
       }
     },
+    "testing.status.notfound" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KFinder can't find your test reminder on this device. It may still be syncing, or it was deleted. Click the button at right to create a new one."
+          }
+        }
+      }
+    },
     "testing.status.overdue %@." : {
       "localizations" : {
         "en" : {
