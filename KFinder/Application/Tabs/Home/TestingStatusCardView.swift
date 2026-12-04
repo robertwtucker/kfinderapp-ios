@@ -8,6 +8,7 @@ import SwiftUI
 
 struct TestingStatusCardView: View {
   @Environment(\.colorScheme) private var colorScheme
+  @Environment(\.openURL) private var openURL
   @Environment(UserPreferences.self) private var userPreferences
   @Environment(ReminderManager.self) private var reminderManager
   @Environment(ErrorHandling.self) private var errorHandling
@@ -16,7 +17,9 @@ struct TestingStatusCardView: View {
   @State private var shouldShowEditView = false
 
   var body: some View {
-    @Bindable var testReminder = TestReminderModel(reminderManager.reminder)
+    @Bindable var testReminder = TestReminderModel(
+      reminderManager.reminder,
+      isAccessDenied: reminderManager.isAccessDenied)
 
     VStack(alignment: .leading) {
       HStack {
@@ -38,6 +41,16 @@ struct TestingStatusCardView: View {
             userPreferences.setProTimeReminders.toggle()
           }
         }
+      case .noAccess:
+        CallToActionRowView(text: "testing.status.noaccess") {
+          CallToActionButtonView(
+            label: "testing.status.button.settings"
+          ) {
+            if let url = URL(string: UIApplication.openSettingsURLString) {
+              openURL(url)
+            }
+          }
+        }
       case .enabled:
         CallToActionRowView(text: "testing.status.enabled") {
           CallToActionButtonView(
@@ -46,10 +59,11 @@ struct TestingStatusCardView: View {
             Task {
               do {
                 try await reminderManager.setupReminders()
-                shouldShowAddView.toggle()
+                if !reminderManager.isAccessDenied {
+                  shouldShowAddView.toggle()
+                }
               } catch {
                 errorHandling.handle(error: error)
-                userPreferences.setProTimeReminders = false
               }
             }
           }
@@ -63,10 +77,11 @@ struct TestingStatusCardView: View {
               Task {
                 do {
                   try await reminderManager.setupReminders()
-                  shouldShowAddView.toggle()
+                  if !reminderManager.isAccessDenied {
+                    shouldShowAddView.toggle()
+                  }
                 } catch {
                   errorHandling.handle(error: error)
-                  userPreferences.setProTimeReminders = false
                 }
               }
             }
@@ -152,7 +167,6 @@ struct TestingStatusCardView: View {
         try await reminderManager.setupReminders()
       } catch {
         errorHandling.handle(error: error)
-        userPreferences.setProTimeReminders = false
       }
     }
   }

@@ -241,7 +241,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "KFinder doesn't have permission to access reminders. PT/INR test reminders will be disabled."
+            "value" : "KFinder doesn't have permission to access Reminders on this device."
           }
         }
       }
@@ -252,7 +252,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This device doesn't allow access to reminders. PT/INR Reminders will be disabled."
+            "value" : "This device doesn't allow access to Reminders."
           }
         }
       }
@@ -684,6 +684,16 @@
         }
       }
     },
+    "testing.status.button.settings" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        }
+      }
+    },
     "testing.status.card.title" : {
       "localizations" : {
         "en" : {
@@ -720,6 +730,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Test reminders are enabled, but an active one is not set. Click the button at right to create one."
+          }
+        }
+      }
+    },
+    "testing.status.noaccess" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KFinder can't access Reminders on this device. Allow access in Settings to schedule test reminders."
           }
         }
       }

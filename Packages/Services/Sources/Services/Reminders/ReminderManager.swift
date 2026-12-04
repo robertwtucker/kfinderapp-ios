@@ -11,12 +11,23 @@ import SwiftUI
 @MainActor
 @Observable public class ReminderManager {
   public var reminder: Reminder?
+  /// Reminders access is denied or restricted on this device. Kept out of
+  /// the synced preferences because access is granted per device.
+  public private(set) var isAccessDenied = false
 
   public static let shared = ReminderManager()
-  private let reminderStore: ReminderStore
+  private let reminderStore: any ReminderStoring
+  private let preferences: UserPreferences
+  private let notificationCenter: NotificationCenter
 
-  private init(store: ReminderStore = ReminderStore()) {
+  init(
+    store: any ReminderStoring = ReminderStore(),
+    preferences: UserPreferences = .shared,
+    notificationCenter: NotificationCenter = .default
+  ) {
     self.reminderStore = store
+    self.preferences = preferences
+    self.notificationCenter = notificationCenter
   }
 
   private let logger = Logger(
@@ -24,25 +35,9 @@ import SwiftUI
     category: String(describing: ReminderManager.self))
 
   public func setupReminders() async throws {
-    guard UserPreferences.shared.setProTimeReminders else { return }
-
-    if try await reminderStore.verifyAuthorizationStatus() {
-      let reminderId = UserPreferences.shared.proTimeReminderId
-      if !reminderId.isEmpty {
-        do {
-          logger.debug(
-            "[RM Setup] Calling fetch for Reminder(id: \(reminderId))"
-          )
-          try await fetch(with: reminderId)
-        } catch {
-          logger.error(
-            "[RM Setup] Error fetching Reminder(id: \(reminderId))"
-          )
-          reminder = nil
-          UserPreferences.shared.proTimeReminderId = ""
-        }
-      }
-    }
+    guard preferences.setProTimeReminders else { return }
+    guard try await verifyAccess() else { return }
+    await loadStoredReminder()
   }
 
   public func save(_ reminder: Reminder) async throws {
@@ -52,14 +47,13 @@ import SwiftUI
     logger.debug("[RM] Saving reminder with ID: \(reminder.id)")
     let id = try reminderStore.save(reminder)
     logger.debug("[RM] Saved Reminder(id: \(id))")
-    UserPreferences.shared.proTimeReminderId = id
+    preferences.proTimeReminderId = id
     try await fetch(with: id)
   }
 
   public func fetch(with id: String) async throws {
     guard let reminder = try reminderStore.fetch(with: id) else {
       logger.debug("[RM] Fetch of Reminder(id: \(id)) returned nil")
-      UserPreferences.shared.proTimeReminderId = ""
       self.reminder = nil
       return
     }
@@ -77,8 +71,7 @@ import SwiftUI
   }
 
   public func listenForReminderChanges() async {
-    let center = NotificationCenter.default
-    let notifications = center.notifications(
+    let notifications = notificationCenter.notifications(
       named: .EKEventStoreChanged
     ).map({ (notification: Notification) in
       notification.name
@@ -86,20 +79,38 @@ import SwiftUI
 
     for await _ in notifications {
       logger.debug("[RM Listener] Received EKEventStoreChanged notification")
-      guard reminderStore.isFullAccessAvailable() else { return }
-      guard let reminder = self.reminder else { return }
-      do {
-        if try reminderStore.refresh(with: reminder.id) {
-          logger.debug("[RM Listener] Refreshing Reminder(id: \(reminder.id))")
-          try await fetch(with: reminder.id)
-        }
-      } catch {
-        // Our reminder was most likely deleted.
-        logger.error(
-          "[RM Listener] Failed to refresh Reminder(id: \(reminder.id))")
-        UserPreferences.shared.proTimeReminderId = ""
-        self.reminder = nil
-      }
+      guard reminderStore.isFullAccessAvailable() else { continue }
+      await loadStoredReminder()
+    }
+  }
+
+  /// Records whether this device can use Reminders. Denial is per-device
+  /// state, so it never changes the synced preferences. An authorization
+  /// status added in a future iOS (`.unknown`) isn't full access either.
+  private func verifyAccess() async throws -> Bool {
+    do {
+      let granted = try await reminderStore.verifyAuthorizationStatus()
+      isAccessDenied = !granted
+    } catch ReminderStoreError.accessDenied, ReminderStoreError.accessRestricted,
+      ReminderStoreError.unknown {
+      isAccessDenied = true
+    }
+    return !isAccessDenied
+  }
+
+  /// Loads the reminder the stored ID points to. A miss doesn't clear the
+  /// ID: the ID syncs through CloudKit and the reminder through iCloud
+  /// Reminders, so on another device the ID can arrive first. The next
+  /// store change tries again.
+  private func loadStoredReminder() async {
+    let reminderId = preferences.proTimeReminderId
+    guard !reminderId.isEmpty else { return }
+    do {
+      try await fetch(with: reminderId)
+    } catch {
+      logger.error(
+        "[RM] Error fetching Reminder(id: \(reminderId)): \(error)")
+      reminder = nil
     }
   }
 }
