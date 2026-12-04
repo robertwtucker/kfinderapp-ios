@@ -49,6 +49,11 @@ final class SearchStubURLProtocol: URLProtocol, @unchecked Sendable {
   override func stopLoading() {}
 }
 
+// Holds a value observed on the URL loading thread for the test to check.
+private final class Observed<Value>: @unchecked Sendable {
+  var value: Value?
+}
+
 @Suite("FoodSearchHelper", .serialized)
 @MainActor
 struct FoodSearchHelperTests {
@@ -103,5 +108,39 @@ struct FoodSearchHelperTests {
     }
     await helper.search()
     #expect(helper.foods.map(\.name) == ["Existing"])
+  }
+
+  @Test("isSearching is set while the request is in flight, cleared after")
+  func searchingDuringRequest() async {
+    let helper = makeHelper(query: "kale")
+    let inFlight = Observed<Bool>()
+    SearchStubURLProtocol.onRequest = {
+      inFlight.value = DispatchQueue.main.sync {
+        MainActor.assumeIsolated { helper.isSearching }
+      }
+    }
+    await helper.search()
+    #expect(inFlight.value == true)
+    #expect(helper.isSearching == false)
+  }
+
+  @Test("short query clears isSearching")
+  func shortQueryClearsSearching() async {
+    let helper = makeHelper(query: "ka")
+    helper.isSearching = true
+    await helper.search()
+    #expect(helper.isSearching == false)
+  }
+
+  @Test("replaced query leaves isSearching set for the newer search")
+  func staleResponseKeepsSearching() async {
+    let helper = makeHelper(query: "kale")
+    SearchStubURLProtocol.onRequest = {
+      DispatchQueue.main.sync {
+        MainActor.assumeIsolated { helper.query = "kiwi" }
+      }
+    }
+    await helper.search()
+    #expect(helper.isSearching == true)
   }
 }

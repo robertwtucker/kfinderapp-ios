@@ -23,18 +23,24 @@ struct FoodsTab: View {
 
   var body: some View {
     NavigationStack {
+      // Overlay the list, not the stack, so top-anchored views like
+      // LoadingView sit below the search bar instead of on top of it.
       FoodsListView(foods: helper.foods)
-    }
-    .overlay {
-      if helper.isQueryTooShort {
-        ContentUnavailableView {
-          Label("foods.search.init", systemImage: "magnifyingglass")
-        } description: {
-          Text("foods.search.description")
+        .overlay {
+          if helper.isQueryTooShort {
+            ContentUnavailableView {
+              Label("foods.search.init", systemImage: "magnifyingglass")
+            } description: {
+              Text("foods.search.description")
+            }
+          } else if helper.foods.isEmpty {
+            if helper.isSearching {
+              LoadingView()
+            } else {
+              ContentUnavailableView.search
+            }
+          }
         }
-      } else if helper.foods.isEmpty {
-        ContentUnavailableView.search
-      }
     }
     .searchable(text: $helper.query, prompt: "foods.search.prompt")
     // TODO: Implement Favorites  //swiftlint:disable:this todo
