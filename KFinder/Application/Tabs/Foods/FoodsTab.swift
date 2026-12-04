@@ -36,6 +36,20 @@ struct FoodsTab: View {
           } else if helper.foods.isEmpty {
             if helper.isSearching {
               LoadingView()
+            } else if helper.searchFailed {
+              ContentUnavailableView {
+                Label(
+                  "foods.search.error.title",
+                  systemImage: "exclamationmark.triangle")
+              } description: {
+                Text("foods.search.error.description")
+              } actions: {
+                // Safe outside `.task(id:)`: if the query changes meanwhile,
+                // search() discards this retry's result.
+                Button("foods.search.retry") {
+                  Task { await helper.search() }
+                }
+              }
             } else {
               ContentUnavailableView.search
             }
