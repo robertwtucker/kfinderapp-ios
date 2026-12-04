@@ -11,6 +11,7 @@ enum TestReminderStatus {
   case disabled
   case noAccess
   case enabled
+  case notFound
   case scheduled
 }
 
@@ -18,16 +19,24 @@ enum TestReminderStatus {
 @Observable class TestReminderModel {
   var reminder: Reminder?
   var isAccessDenied: Bool
+  var isReminderMissing: Bool
 
-  init(_ reminder: Reminder? = nil, isAccessDenied: Bool = false) {
+  init(
+    _ reminder: Reminder? = nil, isAccessDenied: Bool = false,
+    isReminderMissing: Bool = false
+  ) {
     self.reminder = reminder
     self.isAccessDenied = isAccessDenied
+    self.isReminderMissing = isReminderMissing
   }
 
   var status: TestReminderStatus {
     if UserPreferences.shared.setProTimeReminders {
       if isAccessDenied {
         return .noAccess
+      } else if reminder == nil && isReminderMissing
+        && !UserPreferences.shared.proTimeReminderId.isEmpty {
+        return .notFound
       } else if UserPreferences.shared.proTimeReminderId.isEmpty || reminder == nil {
         return .enabled
       } else {
