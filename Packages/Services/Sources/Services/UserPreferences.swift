@@ -54,7 +54,7 @@ import SwiftUI
     }
   }
 
-  private init() {}
+  init() {}
 
   public func configure(with container: ModelContainer) {
     configurationGeneration &+= 1

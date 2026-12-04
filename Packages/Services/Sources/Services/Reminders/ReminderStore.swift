@@ -67,13 +67,6 @@ import SwiftUI
     try eventStore.remove(ekReminder, commit: true)
   }
 
-  func refresh(with id: Reminder.ID) throws -> Bool {
-    guard isFullAccessAvailable() else {
-      throw ReminderStoreError.accessDenied
-    }
-    return try read(with: id).refresh()
-  }
-
   private func read(with id: Reminder.ID) throws -> EKReminder {
     guard
       let ekReminder = eventStore.calendarItems(withExternalIdentifier: id)
