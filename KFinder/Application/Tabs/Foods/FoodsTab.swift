@@ -16,7 +16,6 @@ enum SearchScope: String, CaseIterable {
 struct FoodsTab: View {
   @Bindable private var helper = FoodSearchHelper()
   @State private var searchScope = SearchScope.fdc
-  @State private var shouldShowHowToStart = true
 
   private let logger = Logger(
     subsystem: Bundle.main.bundleIdentifier!,
@@ -27,16 +26,14 @@ struct FoodsTab: View {
       FoodsListView(foods: helper.foods)
     }
     .overlay {
-      if shouldShowHowToStart {
+      if helper.isQueryTooShort {
         ContentUnavailableView {
           Label("foods.search.init", systemImage: "magnifyingglass")
         } description: {
           Text("foods.search.description")
         }
-      } else {
-        if helper.foods.isEmpty && helper.query.count >= 3 {
-          ContentUnavailableView.search
-        }
+      } else if helper.foods.isEmpty {
+        ContentUnavailableView.search
       }
     }
     .searchable(text: $helper.query, prompt: "foods.search.prompt")
@@ -48,10 +45,8 @@ struct FoodsTab: View {
     //    }
     .autocapitalization(.none)
     .disableAutocorrection(true)
-    .task(id: helper.query, {
-      guard helper.query.count >= 3 else { return }
-      shouldShowHowToStart = false
+    .task(id: helper.query) {
       await helper.search()
-    })
+    }
   }
 }
