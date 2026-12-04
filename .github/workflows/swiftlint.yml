@@ -15,7 +15,9 @@ jobs:
     permissions:
       security-events: write
 
-    runs-on: ubuntu-latest
+    # Pinned: SwiftLint's Linux binary links libxml2.so.2, which ubuntu-26.04
+    # (ubuntu-latest since Nov 2026) no longer ships.
+    runs-on: ubuntu-24.04
     steps:
       - name: Setup reviewdog
         uses: reviewdog/action-setup@v1
