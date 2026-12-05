@@ -11,10 +11,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - Food search shows a loading indicator while a search is in progress, instead of "No Results". ([#130](https://github.com/robertwtucker/kfinderapp-ios/pull/130))
 - Food search shows an error with a Try Again button when FoodData Central can't complete a search, instead of "No Results". ([#131](https://github.com/robertwtucker/kfinderapp-ios/pull/131))
+- Pull down on Home to refresh the test reminder. KFinder checks Reminders access again and asks iOS to sync from iCloud. ([#137](https://github.com/robertwtucker/kfinderapp-ios/pull/137))
+- The test reminder card says when this device doesn't allow Reminders access, with a button that opens Settings ([#136](https://github.com/robertwtucker/kfinderapp-ios/pull/136)), and when the reminder can't be found on this device, which may mean it hasn't synced yet ([#137](https://github.com/robertwtucker/kfinderapp-ios/pull/137)).
 - A Bruno collection in `docs/bruno/fdc` reproduces the app's FoodData Central requests for debugging the API. ([`a14adbe`](https://github.com/robertwtucker/kfinderapp-ios/commit/a14adbe))
 
 ### Changed
 
+- KFinder finds its test reminder by a marker in the reminder's URL (`kfinder://test-reminder/<id>`), because the EventKit external identifier can change or match more than one reminder. Existing reminders get the marker the first time KFinder finds them. ([#137](https://github.com/robertwtucker/kfinderapp-ios/pull/137))
 - The minimum supported iOS version is now 18.0. ([#112](https://github.com/robertwtucker/kfinderapp-ios/pull/112))
 - Image views use `scaledToFit()` in place of `aspectRatio(contentMode: .fit)`. ([#119](https://github.com/robertwtucker/kfinderapp-ios/pull/119))
 - CI test destinations no longer pin simulator OS versions that drift with the runner image, and the SwiftLint version is now pinned in the lint workflow. ([#111](https://github.com/robertwtucker/kfinderapp-ios/pull/111), [#115](https://github.com/robertwtucker/kfinderapp-ios/pull/115), [#122](https://github.com/robertwtucker/kfinderapp-ios/pull/122))
@@ -26,6 +29,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - Food search only shows results for the current query. Out-of-order or canceled responses no longer overwrite or clear newer results, clearing the search field clears the results, whitespace-only queries no longer reach the API, and searches are debounced while typing. ([#128](https://github.com/robertwtucker/kfinderapp-ios/pull/128))
 - Food searches no longer show "No Results" for foods that exist when FoodData Central intermittently answers with an HTML `400 Bad Request`. The request is retried once, and if it still fails, the new error state is shown. ([#131](https://github.com/robertwtucker/kfinderapp-ios/pull/131))
+- KFinder no longer forgets the test reminder when it can't find or read it on a device, for example before iCloud has synced it. The stored ID is kept, the store-change listener keeps running after a miss, and denying Reminders access on one device no longer turns test reminders off on the others. ([#136](https://github.com/robertwtucker/kfinderapp-ios/pull/136))
+- Editing the test reminder no longer creates a second reminder when KFinder can't find the first; the edit fails instead. ([#137](https://github.com/robertwtucker/kfinderapp-ios/pull/137))
+- The test reminder's date now goes to both its due date and its alarm, as the Reminders app writes it. A date changed in KFinder no longer leaves an older due date behind in Reminders, a reminder with Time turned off in Reminders reads as 8:00 AM instead of "can't find", and editing in KFinder no longer moves the reminder back to the default list. ([#139](https://github.com/robertwtucker/kfinderapp-ios/pull/139))
 
 ## [v1.3.0] - 2026-06-14
 
