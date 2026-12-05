@@ -9,6 +9,8 @@ import SwiftUI
 
 struct HomeTab: View {
   @Environment(\.colorScheme) private var colorScheme
+  @Environment(ReminderManager.self) private var reminderManager
+  @Environment(ErrorHandling.self) private var errorHandling
 
   var body: some View {
     NavigationStack {
@@ -28,6 +30,13 @@ struct HomeTab: View {
         }
         .padding()
       }
+      .refreshable {
+        do {
+          try await reminderManager.refresh()
+        } catch {
+          errorHandling.handle(error: error)
+        }
+      }
       .background(Color.appBaseBackground(for: colorScheme))
     }
   }
@@ -38,6 +47,7 @@ struct HomeTab: View {
     HomeTab()
       .environment(UserPreferences.shared)
       .environment(ReminderManager.shared)
+      .environment(ErrorHandling())
       .modelContainer(previewContainer)
   }
 #endif

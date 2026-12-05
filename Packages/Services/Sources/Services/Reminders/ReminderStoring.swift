@@ -31,6 +31,9 @@ struct ReminderRecord: Equatable {
 protocol ReminderStoring {
   func isFullAccessAvailable() -> Bool
   func verifyAuthorizationStatus() async throws -> Bool
+  /// Asks EventKit to pull from remote sources (iCloud) if its data is out
+  /// of date. Anything new arrives later as `EKEventStoreChanged`.
+  func refreshSources()
   func records(withExternalId id: String) throws -> [ReminderRecord]
   /// Incomplete reminders whose URL is the marker for `id`.
   func incompleteRecords(markedWith id: String) async throws -> [ReminderRecord]
