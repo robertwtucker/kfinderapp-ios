@@ -30,6 +30,10 @@ import SwiftUI
     }
   }
 
+  func refreshSources() {
+    eventStore.refreshSourcesIfNecessary()
+  }
+
   func records(withExternalId id: String) throws -> [ReminderRecord] {
     guard isFullAccessAvailable() else {
       throw ReminderStoreError.accessDenied

@@ -43,6 +43,16 @@ import SwiftUI
     await loadStoredReminder()
   }
 
+  /// Pull to refresh: checks access again (it may have been granted in
+  /// Settings), asks EventKit to sync, and reloads. Anything the sync
+  /// brings in later arrives through the store-changed listener.
+  public func refresh() async throws {
+    guard preferences.setProTimeReminders else { return }
+    guard try await verifyAccess() else { return }
+    reminderStore.refreshSources()
+    await loadStoredReminder()
+  }
+
   /// Saves `reminder`. A reminder with the stored ID is an edit and
   /// updates the reminder that ID resolves to; anything else creates a new
   /// reminder and stores its ID.

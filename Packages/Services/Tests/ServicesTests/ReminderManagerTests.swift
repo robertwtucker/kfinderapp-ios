@@ -18,6 +18,7 @@ final class FakeReminderStore: ReminderStoring {
   var authorization: Result<Bool, ReminderStoreError> = .success(true)
   var fetchError: ReminderStoreError?
   var assignsExternalIds = true
+  private(set) var refreshCount = 0
   private(set) var items: [ReminderRecord] = []
   private var nextId = 0
 
@@ -36,6 +37,8 @@ final class FakeReminderStore: ReminderStoring {
   func verifyAuthorizationStatus() async throws -> Bool {
     try authorization.get()
   }
+
+  func refreshSources() { refreshCount += 1 }
 
   func records(withExternalId id: String) throws -> [ReminderRecord] {
     if let fetchError { throw fetchError }
@@ -151,6 +154,20 @@ struct ReminderManagerTests {
 
     #expect(manager.isAccessDenied)
     #expect(preferences.setProTimeReminders)
+  }
+
+  @Test("refresh asks the store to sync, then reloads the reminder")
+  func refreshSyncsAndReloads() async throws {
+    try await manager.setupReminders()
+    #expect(manager.isReminderMissing)
+    // The reminder syncs in from another device.
+    store.add(reminder, externalId: storedId, url: marker)
+
+    try await manager.refresh()
+
+    #expect(store.refreshCount == 1)
+    #expect(manager.reminder == reminder)
+    #expect(manager.isReminderMissing == false)
   }
 
   // MARK: Save
