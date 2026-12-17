@@ -19,80 +19,82 @@ struct AddTestReminderView: View {
   @State private var reminderDueDate = Date.now
 
   var body: some View {
-    VStack {
-      HStack {
-        Text("test.add.reminder.title")
-          .font(.title2).bold()
-          .padding()
-        Spacer()
-        Button {
-          dismiss()
-        } label: {
-          Image(systemName: "xmark")
+    ScrollView {
+      VStack {
+        HStack {
+          Text("test.add.reminder.title")
             .font(.title2).bold()
             .padding()
-        }
-      }
-      TextField(
-        "test.reminder.title",
-        text: $reminderTitle
-      )
-      .padding()
-      DatePicker(
-        "test.reminder.date",
-        selection: $reminderDueDate,
-        displayedComponents: .date
-      )
-      .datePickerStyle(.graphical)
-      DatePicker(
-        "test.reminder.time",
-        selection: $reminderDueDate,
-        displayedComponents: .hourAndMinute
-      )
-      .padding()
-      HStack {
-        Button {
-          dismiss()
-        } label: {
-          Text("button.cancel")
-            .font(.callout)
-            .padding(.vertical, 16)
-            .padding(.horizontal, 32)
-        }
-        Spacer()
-        Button {
-          let reminder = Reminder(
-            title: reminderTitle,
-            dueDate: reminderDueDate,
-            notes: String(localized: "test.reminder.notes"))
-          Task {
-            do {
-              try await reminderManager.save(reminder)
-            } catch {
-              errorHandling.handle(error: error)
-            }
+          Spacer()
+          Button {
+            dismiss()
+          } label: {
+            Image(systemName: "xmark")
+              .font(.title2).bold()
+              .padding()
           }
-          TelemetryDeck.signal("reminder.added")
-          dismiss()
-        } label: {
-          Text("button.save")
-            .font(.callout)
-            .padding(.vertical, 16)
-            .padding(.horizontal, 32)
-            .background(Color.appBackgroundInverted(for: colorScheme))
-            .cornerRadius(8)
         }
-        .accentColor(Color.appForegroundInverted(for: colorScheme))
+        TextField(
+          "test.reminder.title",
+          text: $reminderTitle
+        )
+        .padding()
+        DatePicker(
+          "test.reminder.date",
+          selection: $reminderDueDate,
+          displayedComponents: .date
+        )
+        .datePickerStyle(.graphical)
+        DatePicker(
+          "test.reminder.time",
+          selection: $reminderDueDate,
+          displayedComponents: .hourAndMinute
+        )
+        .padding()
+        HStack {
+          Button {
+            dismiss()
+          } label: {
+            Text("button.cancel")
+              .font(.callout)
+              .padding(.vertical, 16)
+              .padding(.horizontal, 32)
+          }
+          Spacer()
+          Button {
+            let reminder = Reminder(
+              title: reminderTitle,
+              dueDate: reminderDueDate,
+              notes: String(localized: "test.reminder.notes"))
+            Task {
+              do {
+                try await reminderManager.save(reminder)
+              } catch {
+                errorHandling.handle(error: error)
+              }
+            }
+            TelemetryDeck.signal("reminder.added")
+            dismiss()
+          } label: {
+            Text("button.save")
+              .font(.callout)
+              .padding(.vertical, 16)
+              .padding(.horizontal, 32)
+              .background(Color.appBackgroundInverted(for: colorScheme))
+              .cornerRadius(8)
+          }
+          .accentColor(Color.appForegroundInverted(for: colorScheme))
+        }
+        .padding(32)
+        Spacer()
       }
-      .padding(32)
-      Spacer()
-    }
-    .onAppear {
-      reminderTitle =
-        UserPreferences.shared.defaultProTimeReminderTitle.isEmpty
-        ? String(localized: "test.reminder.title")
-        : UserPreferences.shared.defaultProTimeReminderTitle
-      reminderDueDate = setDefaultReminder(from: Date.now)
+      .onAppear {
+        reminderTitle =
+          UserPreferences.shared.defaultProTimeReminderTitle.isEmpty
+          ? String(localized: "test.reminder.title")
+          : UserPreferences.shared.defaultProTimeReminderTitle
+        reminderDueDate = setDefaultReminder(from: Date.now)
+      }
     }
   }
 
