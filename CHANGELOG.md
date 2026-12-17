@@ -32,6 +32,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - KFinder no longer forgets the test reminder when it can't find or read it on a device, for example before iCloud has synced it. The stored ID is kept, the store-change listener keeps running after a miss, and denying Reminders access on one device no longer turns test reminders off on the others. ([#136](https://github.com/robertwtucker/kfinderapp-ios/pull/136))
 - Editing the test reminder no longer creates a second reminder when KFinder can't find the first; the edit fails instead. ([#137](https://github.com/robertwtucker/kfinderapp-ios/pull/137))
 - The test reminder's date now goes to both its due date and its alarm, as the Reminders app writes it. A date changed in KFinder no longer leaves an older due date behind in Reminders, a reminder with Time turned off in Reminders reads as 8:00 AM instead of "can't find", and editing in KFinder no longer moves the reminder back to the default list. ([#139](https://github.com/robertwtucker/kfinderapp-ios/pull/139))
+- Typing a reminder title in the Add or Edit Test Reminder sheet no longer pushes the top of the sheet, including the title field, off screen. ([#142](https://github.com/robertwtucker/kfinderapp-ios/issues/142))
 
 ## [v1.3.0] - 2026-06-14
 
