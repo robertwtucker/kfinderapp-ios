@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [v1.4.0] - 2026-12-16
+
 ### Added
 
 - Food search shows a loading indicator while a search is in progress, instead of "No Results". ([#130](https://github.com/robertwtucker/kfinderapp-ios/pull/130))
@@ -23,6 +25,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - CI test destinations no longer pin simulator OS versions that drift with the runner image, and the SwiftLint version is now pinned in the lint workflow. ([#111](https://github.com/robertwtucker/kfinderapp-ios/pull/111), [#115](https://github.com/robertwtucker/kfinderapp-ios/pull/115), [#122](https://github.com/robertwtucker/kfinderapp-ios/pull/122))
 - `FoodDataCentralService.searchFoods(for:)` now throws `FoodDataCentralError` (matching `fetchFood`) instead of returning `nil`, and retries a failed request once. ([#131](https://github.com/robertwtucker/kfinderapp-ios/pull/131))
 - CI: SwiftLint runs on `ubuntu-24.04`, because the SwiftLint Linux binary needs `libxml2.so.2`, which `ubuntu-latest` (26.04) no longer ships; removing the pin is tracked in [#129](https://github.com/robertwtucker/kfinderapp-ios/issues/129). The PR title check runs on `pull_request`, because GitHub now blocks `pull_request_target` on public repositories by default. The Swift CodeQL scan runs on pushes to `master` and weekly instead of on every PR, and docs-only pushes skip CodeQL. ([`5f22bfc`](https://github.com/robertwtucker/kfinderapp-ios/commit/5f22bfc), [`fc0c920`](https://github.com/robertwtucker/kfinderapp-ios/commit/fc0c920), [`bdfc6cc`](https://github.com/robertwtucker/kfinderapp-ios/commit/bdfc6cc))
+- The CI workflow now declares least-privilege `permissions:` (read-only repository contents). ([`8f6837f`](https://github.com/robertwtucker/kfinderapp-ios/commit/8f6837f))
 - Updated fastlane and the CI actions (`actions/checkout` v7, `actions/cache` v6). ([#108](https://github.com/robertwtucker/kfinderapp-ios/pull/108), [#110](https://github.com/robertwtucker/kfinderapp-ios/pull/110), [#114](https://github.com/robertwtucker/kfinderapp-ios/pull/114), [#116](https://github.com/robertwtucker/kfinderapp-ios/pull/116), [#117](https://github.com/robertwtucker/kfinderapp-ios/pull/117), [#118](https://github.com/robertwtucker/kfinderapp-ios/pull/118), [#121](https://github.com/robertwtucker/kfinderapp-ios/pull/121), [#123](https://github.com/robertwtucker/kfinderapp-ios/pull/123), [#124](https://github.com/robertwtucker/kfinderapp-ios/pull/124))
 
 ### Fixed
@@ -212,7 +215,8 @@ Initial prototype with basic search and display
   [CocoaPods](https://cocoapods.org/about) for dependency management
 - Replaced CoreData with [Realm](https://realm.io/)
 
-[Unreleased]: https://github.com/robertwtucker/kfinderapp-ios/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/robertwtucker/kfinderapp-ios/compare/v1.4.0...HEAD
+[v1.4.0]: https://github.com/robertwtucker/kfinderapp-ios/compare/v1.3.0...v1.4.0
 [v1.3.0]: https://github.com/robertwtucker/kfinderapp-ios/compare/v1.2.1...v1.3.0
 [v1.2.1]: https://github.com/robertwtucker/kfinderapp-ios/compare/v1.2.0...v1.2.1
 [v1.2.0]: https://github.com/robertwtucker/kfinderapp-ios/compare/v1.1.3...v1.2.0
