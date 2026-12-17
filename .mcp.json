@@ -5,7 +5,7 @@
       "command": "xcodebuildmcp",
       "args": ["mcp"],
       "env": {
-        "XCODEBUILDMCP_ENABLED_WORKFLOWS": "session-management,simulator,ui-automation,debugging,utilities"
+        "XCODEBUILDMCP_ENABLED_WORKFLOWS": "session-management,simulator,ui-automation,debugging,utilities,xcode-ide"
       }
     }
   }
