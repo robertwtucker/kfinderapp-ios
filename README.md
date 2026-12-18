@@ -4,7 +4,7 @@
 [![Issues](https://img.shields.io/github/issues/robertwtucker/kfinderapp-ios)](https://img.shields.io/github/issues/robertwtucker/kfinderapp-ios)
 [![License](https://img.shields.io/github/license/robertwtucker/kfinderapp-ios.svg)](https://github.com/robertwtucker/kfinderapp-ios/blob/master/LICENSE)
 
-[![Download on the App Store](assets/appstore-dl.svg)](https://apps.apple.com/us/app/kfinder/id6738031531)
+[![Download on the App Store](docs/assets/appstore-dl.svg)](https://apps.apple.com/us/app/kfinder/id6738031531)
 
 KFinder is a simple iOS application designed to help with two key factors in a
 successful anti-coagulation therapy program: consistent intake of Vitamin K and
@@ -19,7 +19,7 @@ Features:
 
 ## Screenshot
 
-![KFinder Home Screen](assets/kfinder-home.png)
+![KFinder Home Screen](docs/assets/kfinder-home.png)
 
 ## Background
 
