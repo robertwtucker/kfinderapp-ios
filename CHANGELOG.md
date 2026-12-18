@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- `ModelsTests` and `DesignSystemTests` now run in CI and with ⌘U. Neither was in the `KFinder` scheme's test action before. ([#147](https://github.com/robertwtucker/kfinderapp-ios/pull/147))
+
 ## [v1.4.0] - 2026-12-16
 
 ### Added
