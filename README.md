@@ -51,7 +51,7 @@ You need Xcode 16 or later.
 
    `TELEMETRY_DECK_APP_ID` can stay empty.
 3. Open `KFinder.xcodeproj` and run the `KFinder` scheme. Test (⌘U) runs the app
-   and `Services` package unit tests.
+   and Swift package unit tests.
 
 Lint with `swiftlint --strict` before opening a pull request. PR titles must
 follow the [Conventional Commits](https://www.conventionalcommits.org) format.
