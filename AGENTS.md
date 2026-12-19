@@ -69,7 +69,7 @@ These were the pre-XcodeBuildMCP commands:
 xcodebuild clean build -scheme KFinder -destination 'platform=iOS Simulator,name=iPhone Air,OS=26.2' | xcbeautify
 
 # Run all tests (package tests via SPM)
-xcodebuild test -scheme KFinder -destination 'platform=iOS Simulator,name=iPhone Air,OS=26.2' | xcbeautify
+xcodebuild test -scheme KFinder -destination 'platform=iOS Simulator,name=iPhone Air,OS=26.2' | stdbuf -oL xcbeautify
 ```
 
 <!-- markdownlint-enable MD013 -->
