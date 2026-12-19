@@ -8,7 +8,6 @@ import Models
 
 @Observable class FoodDisplayHelper {
   let food: FoodItem
-  static let kNutrientNumberRegEx = /428|429|430/
 
   init(_ food: FoodItem) {
     self.food = food
@@ -42,28 +41,14 @@ import Models
   }
 
   public var nutrientsWithVitaminK: [FoodNutrient] {
-    guard let nutrients = food.nutrients else { return [] }
-    do {
-      return try nutrients.filter {
-        try Self.kNutrientNumberRegEx.firstMatch(in: $0.number) != nil
-      }
-    } catch {
-      return []
-    }
+    food.nutrients?.filter(\.isVitaminK) ?? []
   }
 
   public var nutrientsOtherThanVitaminK: [FoodNutrient] {
-    guard let nutrients = food.nutrients else { return [] }
-    do {
-      return try nutrients.filter {
-        try Self.kNutrientNumberRegEx.firstMatch(in: $0.number) == nil
-      }
-    } catch {
-      return []
-    }
+    food.nutrients?.filter { !$0.isVitaminK } ?? []
   }
 
   public var sumOfVitaminKValues: Double {
-    nutrientsWithVitaminK.reduce(0) { $0 + $1.value }
+    RecentFood.vitaminKPer100g(from: food.nutrients) ?? 0
   }
 }
