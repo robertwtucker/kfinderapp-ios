@@ -118,7 +118,7 @@ Each package has its own test target (`ModelsTests`, `ServicesTests`, `DesignSys
 ## Key Conventions
 
 - **iOS 18.0** deployment target; SPM packages use **Swift Tools 6.0** with Swift 6 language mode in Services
-- All source files require SPDX license headers: `SPDX-FileCopyrightText: (c) 2026 Robert Tucker` / `SPDX-License-Identifier: MIT`
+- All source files require SPDX license headers: `SPDX-FileCopyrightText` / `SPDX-License-Identifier: MIT`. New files use `(c) 2026 Robert Tucker`. Leave the existing year on files you edit.
 - SwiftLint enforced: minimum 3-char identifiers (exceptions: `id`, `g`, `kJ`, `kcal`, `mg`, `ug`, `URL`)
 - PR titles must follow semantic commit convention (enforced by CI)
 - API keys (`FDC_API_KEY`, `TELEMETRY_DECK_APP_ID`) are in `Secrets.xcconfig` (git-ignored)
