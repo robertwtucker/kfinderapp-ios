@@ -74,6 +74,31 @@ jobs:
       - name: Build and Test
         run: set -o pipefail && NSUnbufferedIO=YES xcodebuild test -scheme KFinder -project KFinder.xcodeproj -destination "id=$DEVICE_ID" -resultBundlePath "$RUNNER_TEMP/KFinder.xcresult" 2>&1 | xcbeautify --renderer github-actions
 
+      - name: Print test failures
+        if: failure()
+        run: |
+          bundle="$RUNNER_TEMP/KFinder.xcresult"
+          if [ ! -d "$bundle" ]; then
+            exit 0
+          fi
+          python3 - "$bundle" <<'PY'
+          import json, subprocess, sys
+          bundle = sys.argv[1]
+          try:
+              raw = subprocess.check_output(
+                  ["xcrun", "xcresulttool", "get", "test-results", "summary", "--path", bundle],
+                  text=True,
+              )
+          except subprocess.CalledProcessError as exc:
+              sys.stderr.write(exc.stderr or str(exc))
+              sys.exit(1)
+          data = json.loads(raw)
+          for failure in data.get("testFailures") or []:
+              name = failure.get("testIdentifierString") or failure.get("testName") or "unknown test"
+              text = failure.get("failureText") or "no failure text"
+              print(f"::error ::{name}: {text}")
+          PY
+
       - name: Stage test results
         if: failure()
         run: |
