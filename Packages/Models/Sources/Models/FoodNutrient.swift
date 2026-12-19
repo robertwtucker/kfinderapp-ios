@@ -33,6 +33,12 @@ import SwiftData
     self.food = food
   }
 
+  // FDC nutrient numbers 428/429/430 are the vitamin K family
+  // (menaquinone-4, dihydrophylloquinone, phylloquinone).
+  public var isVitaminK: Bool {
+    ["428", "429", "430"].contains(number)
+  }
+
   public var unitOfMeasure: String {
     switch unitName.lowercased() {
     case "kj":

@@ -51,7 +51,7 @@ import SwiftData
   public static func vitaminKPer100g(from nutrients: [FoodNutrient]?) -> Double? {
     guard let nutrients else { return nil }
     let sum = nutrients
-      .filter { ["428", "429", "430"].contains($0.number) }
+      .filter(\.isVitaminK)
       .reduce(0.0) { $0 + $1.value }
     return sum > 0 ? sum : nil
   }
