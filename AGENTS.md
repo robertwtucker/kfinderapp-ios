@@ -66,10 +66,10 @@ These were the pre-XcodeBuildMCP commands:
 
 ```bash
 # Build (requires macOS with Xcode 16+)
-xcodebuild clean build -scheme KFinder -destination 'platform=iOS Simulator,name=iPhone Air,OS=26.2' | xcpretty
+xcodebuild clean build -scheme KFinder -destination 'platform=iOS Simulator,name=iPhone Air,OS=26.2' | xcbeautify
 
 # Run all tests (package tests via SPM)
-xcodebuild test -scheme KFinder -destination 'platform=iOS Simulator,name=iPhone Air,OS=26.2' | xcpretty
+xcodebuild test -scheme KFinder -destination 'platform=iOS Simulator,name=iPhone Air,OS=26.2' | xcbeautify
 ```
 
 <!-- markdownlint-enable MD013 -->
