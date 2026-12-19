@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Changed
 
+- CI test logs name each Swift Testing case, and a failed job uploads the `.xcresult` bundle. ([#151](https://github.com/robertwtucker/kfinderapp-ios/pull/151))
 - Food lists and recent foods identify Vitamin K by an exact match on FDC numbers 428, 429, and 430, so a nutrient number such as `1430` is no longer counted as Vitamin K. ([#150](https://github.com/robertwtucker/kfinderapp-ios/pull/150))
 - `ModelsTests` and `DesignSystemTests` now run in CI and with ⌘U. Neither was in the `KFinder` scheme's test action before. ([#147](https://github.com/robertwtucker/kfinderapp-ios/pull/147))
 
