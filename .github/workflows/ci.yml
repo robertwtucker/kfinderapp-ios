@@ -72,4 +72,12 @@ jobs:
           echo "DEVICE_ID=$DEVICE_ID" >> "$GITHUB_ENV"
 
       - name: Build and Test
-        run: set -o pipefail && xcodebuild test -scheme KFinder -project KFinder.xcodeproj -destination "id=$DEVICE_ID" | xcpretty && exit ${PIPESTATUS[0]}
+        run: set -o pipefail && NSUnbufferedIO=YES xcodebuild test -scheme KFinder -project KFinder.xcodeproj -destination "id=$DEVICE_ID" -resultBundlePath "$RUNNER_TEMP/KFinder.xcresult" 2>&1 | xcbeautify --renderer github-actions
+
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: KFinder-xcresult
+          path: ${{ runner.temp }}/KFinder.xcresult
+          if-no-files-found: ignore
