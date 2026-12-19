@@ -74,10 +74,19 @@ jobs:
       - name: Build and Test
         run: set -o pipefail && NSUnbufferedIO=YES xcodebuild test -scheme KFinder -project KFinder.xcodeproj -destination "id=$DEVICE_ID" -resultBundlePath "$RUNNER_TEMP/KFinder.xcresult" 2>&1 | xcbeautify --renderer github-actions
 
+      - name: Stage test results
+        if: failure()
+        run: |
+          if [ -d "$RUNNER_TEMP/KFinder.xcresult" ]; then
+            rm -rf "$RUNNER_TEMP/xcresult-artifact"
+            mkdir -p "$RUNNER_TEMP/xcresult-artifact"
+            mv "$RUNNER_TEMP/KFinder.xcresult" "$RUNNER_TEMP/xcresult-artifact/KFinder.xcresult"
+          fi
+
       - name: Upload test results
         if: failure()
         uses: actions/upload-artifact@v7
         with:
           name: KFinder-xcresult
-          path: ${{ runner.temp }}/KFinder.xcresult
+          path: ${{ runner.temp }}/xcresult-artifact
           if-no-files-found: ignore
