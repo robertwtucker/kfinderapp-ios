@@ -25,11 +25,6 @@ platform :ios do
     )
   end
 
-  lane :screenshots do
-    capture_screenshots
-    # frame_screenshots(white: false)
-  end
-
   lane :development_profile do
     sync_code_signing(
       type: "development",

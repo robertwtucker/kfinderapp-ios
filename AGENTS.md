@@ -81,10 +81,35 @@ Lint and Fastlane remain unchanged:
 swiftlint
 
 # Fastlane lanes
-bundle exec fastlane screenshots
 bundle exec fastlane build_release
 bundle exec fastlane beta
 ```
+
+### App Store Screenshots
+
+Capture screenshots by hand on the simulator; there is no fastlane lane for them. The listing uses four screens: Home (with a test reminder and recent foods), Foods searching "beets", that food's detail, and Add Test Reminder. Searches need a working `FDC_API_KEY`.
+
+```bash
+UDID=<simulator udid>   # xcrun simctl list devices available
+
+# Before launching: allow Reminders without a prompt and set a clean status bar
+xcrun simctl privacy "$UDID" grant reminders dev.eclectic.KFinder
+xcrun simctl status_bar "$UDID" override --time 2007-01-09T09:41:00.000-05:00 \
+  --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active \
+  --cellularBars 4 --operatorName '' --batteryState charged --batteryLevel 100
+
+# Navigate to each screen, then capture it. A device with more than one
+# display (iPhone Duo) needs --display; `enumerate` lists the screen IDs.
+xcrun simctl io "$UDID" enumerate
+xcrun simctl io "$UDID" screenshot --display=<id> home.png
+
+# App Store Connect rejects images with an alpha channel
+magick home.png -alpha off home.png
+
+xcrun simctl status_bar "$UDID" clear
+```
+
+`simctl` can't unfold the iPhone Duo simulator, so the inner display can't be captured this way; see #144.
 
 ### Upgrading SwiftLint
 
