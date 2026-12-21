@@ -1,3 +1,8 @@
+# Git-ignored local output that CI never has: Bundler's gems and SwiftPM builds.
+excluded:
+  - vendor
+  - "**/.build"
+
 identifier_name:
   min_length:
     error: 3
