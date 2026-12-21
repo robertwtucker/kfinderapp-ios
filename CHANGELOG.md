@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Food lists and recent foods identify Vitamin K by an exact match on FDC numbers 428, 429, and 430, so a nutrient number such as `1430` is no longer counted as Vitamin K. ([#150](https://github.com/robertwtucker/kfinderapp-ios/pull/150))
 - `ModelsTests` and `DesignSystemTests` now run in CI and with ⌘U. Neither was in the `KFinder` scheme's test action before. ([#147](https://github.com/robertwtucker/kfinderapp-ios/pull/147))
 
+### Removed
+
+- The fastlane `screenshots` lane, its Snapfile, and the snapshot UI test. `AGENTS.md` now documents capturing App Store screenshots with `simctl`. ([#158](https://github.com/robertwtucker/kfinderapp-ios/pull/158))
+
 ## [v1.4.0] - 2026-12-16
 
 ### Added
