@@ -16,6 +16,7 @@ on:
     branches: ["master"]
     # Docs-only pushes have nothing for CodeQL to analyze.
     paths-ignore:
+      - "assets/**"
       - "docs/**"
       - "**/*.md"
   pull_request:
