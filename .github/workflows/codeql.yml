@@ -24,6 +24,12 @@ on:
   schedule:
     - cron: "36 18 * * 5"
 
+# A newer push supersedes an in-progress scan: CodeQL analyzes the whole
+# snapshot, so the latest run covers everything an older one would have.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
