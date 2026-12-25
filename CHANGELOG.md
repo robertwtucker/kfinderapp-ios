@@ -7,13 +7,24 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Usage analytics report how searches end, whether a food was opened from search or Recent Foods, completed tests, reminders turned on or off, and target changes. They never include foods, search terms, or health values. ([#164](https://github.com/robertwtucker/kfinderapp-ios/pull/164))
+
 ### Changed
 
+- Food lists, Recent Foods, and food details show the Vitamin K in USDA's default portion with a Low, Medium, or High level from the FDA's general guide. The icon no longer goes from green to red, and it fills by the portion's share of the daily target. ([#161](https://github.com/robertwtucker/kfinderapp-ios/issues/161))
+- Updated TelemetryDeck/SwiftSDK to v3.0.2. Building now needs Xcode 26. ([#164](https://github.com/robertwtucker/kfinderapp-ios/pull/164))
 - Docs-only pushes and pull requests skip the macOS CI build. ([#160](https://github.com/robertwtucker/kfinderapp-ios/pull/160))
 - A failed CI job prints each Swift Testing failure's recorded issue text, and the live test log streams as the tests run. ([#156](https://github.com/robertwtucker/kfinderapp-ios/pull/156))
 - CI test logs name each Swift Testing case, and a failed job uploads the `.xcresult` bundle. ([#151](https://github.com/robertwtucker/kfinderapp-ios/pull/151))
 - Food lists and recent foods identify Vitamin K by an exact match on FDC numbers 428, 429, and 430, so a nutrient number such as `1430` is no longer counted as Vitamin K. ([#150](https://github.com/robertwtucker/kfinderapp-ios/pull/150))
 - `ModelsTests` and `DesignSystemTests` now run in CI and with ⌘U. Neither was in the `KFinder` scheme's test action before. ([#147](https://github.com/robertwtucker/kfinderapp-ios/pull/147))
+
+### Fixed
+
+- Recent foods saved from FoodData Central's 2022 release open again, instead of showing "Couldn't load food details". ([#164](https://github.com/robertwtucker/kfinderapp-ios/pull/164))
+- A food with less than 1% of the target no longer looks the same as a food with no Vitamin K, and missing Vitamin K data is no longer shown as zero. ([#161](https://github.com/robertwtucker/kfinderapp-ios/issues/161))
 
 ### Removed
 

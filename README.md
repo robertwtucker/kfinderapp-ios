@@ -15,8 +15,7 @@ Features:
 - Create reminders to promote regular PT/INR testing
 - Search the USDA FoodData Central database to find Vitamin K present in foods
 - View detailed food composition breakdowns for Vitamin K and other nutrients
-- Set a daily Vitamin K target and see, color-coded, how much of it a food
-  provides
+- Set a daily Vitamin K target and see how much a portion of a food provides
 - Get back to recently viewed foods from the Home screen
 - Automatic data and settings sync via iCloud&reg;
 
