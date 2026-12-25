@@ -7,22 +7,21 @@ It doesn't track features or their order. Those live in
 [GitHub issues](https://github.com/robertwtucker/kfinderapp-ios/issues).
 
 > **Status: draft.** Items marked _Proposed_ are inferred from the app's current
-> behavior and haven't been confirmed. Open questions are marked **Q1** to
+> behavior and haven't been confirmed. Open questions are marked **Q2** to
 > **Q6**, each with a suggested answer.
 
 ## Who it's for
 
-KFinder is for people on anti-coagulation therapy, especially warfarin, who
+KFinder is for people on warfarin or a similar anti-coagulation therapy who
 need to keep their Vitamin K intake consistent and their PT/INR tests on
 schedule.
 
 It's a companion for daily life between appointments. The person using it
 already has a care team that sets their treatment.
 
-> **Q1. Is anyone else in scope?** Many newer anticoagulants don't require
-> Vitamin K tracking or INR tests. _Suggested: design for warfarin (and similar
-> Vitamin K antagonists) only. Others can use the food search, but their needs
-> don't drive decisions._
+Design for people on warfarin and similar Vitamin K antagonists only. Many newer
+anticoagulants don't require Vitamin K tracking or INR tests. Others are welcome
+to use the food search, but their needs don't drive decisions.
 
 ## What it's for
 
