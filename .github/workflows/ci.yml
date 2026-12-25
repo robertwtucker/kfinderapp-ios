@@ -1,10 +1,22 @@
 name: "CI Build"
 
+# Docs-only changes can't affect the build, so they don't use a scarce macOS
+# runner. A change that touches any other file still runs. If this job ever
+# becomes a required check, replace paths-ignore with a job-level condition: a
+# workflow skipped by a path filter leaves its required check pending.
 on:
   push:
     branches: [master]
+    paths-ignore:
+      - "assets/**"
+      - "docs/**"
+      - "**/*.md"
   pull_request:
     branches: [master]
+    paths-ignore:
+      - "assets/**"
+      - "docs/**"
+      - "**/*.md"
   schedule:
     - cron: "08 8 * * 0"
 
