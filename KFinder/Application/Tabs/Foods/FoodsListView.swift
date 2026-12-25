@@ -17,7 +17,7 @@ struct FoodsListView: View {
       }
     }
     .navigationDestination(for: FoodItem.self) { food in
-      FoodDetailView(food: food)
+      FoodDetailView(food: food, source: .search)
     }
   }
 }

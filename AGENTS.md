@@ -152,7 +152,7 @@ Each package has its own test target (`ModelsTests`, `ServicesTests`, `DesignSys
 
 ## Dependencies
 
-- **TelemetryDeck** (v2.12.0) — Privacy-first analytics
+- **TelemetryDeck** (v3.0.2) — Privacy-first analytics. Send events only through `Analytics` in `KFinder/Support/Analytics.swift`
 - **fastlane** — Build automation (Ruby gem)
 
 ## XcodeBuildMCP Integration

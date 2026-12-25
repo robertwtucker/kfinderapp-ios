@@ -12,6 +12,9 @@ import Services
   static let minimumQueryLength = 3
 
   private let service: FoodDataCentralService
+  private let report: (AnalyticsEvent) -> Void
+  // Kept on the device, only to avoid counting the same search twice.
+  @ObservationIgnored private var lastReported: (term: String, event: AnalyticsEvent)?
 
   var query = ""
   var foods: [FoodItem] = []
@@ -23,9 +26,11 @@ import Services
 
   init(
     service: FoodDataCentralService = FoodDataCentralService(
-      apiKey: Secrets.FoodDataCentral.apiKey ?? "")
+      apiKey: Secrets.FoodDataCentral.apiKey ?? ""),
+    report: @escaping (AnalyticsEvent) -> Void = Analytics.send
   ) {
     self.service = service
+    self.report = report
   }
 
   // Intended to run inside `.task(id: query)`: each query change cancels the
@@ -50,5 +55,24 @@ import Services
     foods = result?.foods?.map(FoodItem.init(from:)) ?? []
     searchFailed = result == nil
     isSearching = false
+  }
+
+  /// Reports how the search ended, once the user has stopped typing. Run it
+  /// after `search()` in the same task, so a query change cancels it.
+  func reportOutcome(after delay: Duration = .seconds(2)) async {
+    let term = searchTerm
+    guard !Task.isCancelled, !isQueryTooShort, !isSearching else { return }
+    do { try await Task.sleep(for: delay) } catch { return }
+    guard term == searchTerm, !isSearching else { return }
+    let outcome: AnalyticsEvent.SearchOutcome =
+      searchFailed ? .failed : foods.isEmpty ? .none : .results
+    let event = AnalyticsEvent.searchCompleted(outcome)
+    // Returning to the Foods tab repeats the search for the same query.
+    if let lastReported, lastReported.term == term,
+      lastReported.event == event {
+      return
+    }
+    lastReported = (term, event)
+    report(event)
   }
 }

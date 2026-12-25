@@ -6,7 +6,6 @@
 import Models
 import Services
 import SwiftUI
-import TelemetryDeck
 
 struct AddTestReminderView: View {
   @Environment(\.colorScheme) var colorScheme
@@ -69,11 +68,11 @@ struct AddTestReminderView: View {
             Task {
               do {
                 try await reminderManager.save(reminder)
+                Analytics.send(.reminderAdded)
               } catch {
                 errorHandling.handle(error: error)
               }
             }
-            TelemetryDeck.signal("reminder.added")
             dismiss()
           } label: {
             Text("button.save")

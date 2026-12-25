@@ -13,13 +13,17 @@ struct FoodDetailView: View {
   @Environment(\.modelContext) private var context
   @Query private var recents: [RecentFood]
   @State var food: FoodItem
+  @State private var hasReportedOpen = false
+
+  private let source: AnalyticsEvent.FoodSource
 
   private let logger = Logger(
     subsystem: Bundle.main.bundleIdentifier!,
     category: String(describing: FoodDetailView.self))
 
-  init(food: FoodItem) {
+  init(food: FoodItem, source: AnalyticsEvent.FoodSource) {
     self.food = food
+    self.source = source
     let fdcId = food.id
     _recents = Query(filter: #Predicate<RecentFood> { $0.fdcId == fdcId })
   }
@@ -45,6 +49,11 @@ struct FoodDetailView: View {
       FoodNutrientListView(food: food)
     }
     .onAppear {
+      // Switching tabs and back runs this again for the same open.
+      if !hasReportedOpen {
+        hasReportedOpen = true
+        Analytics.send(.foodOpened(source))
+      }
       let vitaminKPer100g = helper.sumOfVitaminKValues
       if let stored = recents.first {
         logger.debug("Updating recent food: '[\(food.id)]  \(food.name)'")
@@ -64,6 +73,6 @@ struct FoodDetailView: View {
 
 #if DEBUG
 #Preview {
-  FoodDetailView(food: FoodItem.samples[1])
+  FoodDetailView(food: FoodItem.samples[1], source: .search)
 }
 #endif

@@ -37,7 +37,7 @@ usage analytics. See the [privacy policy](https://kfinderapp.com/legal/privacy).
 
 ## Building
 
-You need Xcode 16 or later.
+You need Xcode 26 or later.
 
 1. Get a free API key from
    [FoodData Central](https://fdc.nal.usda.gov/api-key-signup). Without one,

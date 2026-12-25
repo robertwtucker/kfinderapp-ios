@@ -40,6 +40,8 @@ struct TestingStatusCardView: View {
             label: "testing.status.button.enable"
           ) {
             userPreferences.setProTimeReminders.toggle()
+            Analytics.send(
+              .remindersToggled(enabled: userPreferences.setProTimeReminders))
           }
         }
       case .noAccess:
@@ -94,16 +96,7 @@ struct TestingStatusCardView: View {
                 CallToActionButtonView(
                   label: "testing.status.button.complete"
                 ) {
-                  if var reminder = reminderManager.reminder {
-                    reminder.isCompleted = true
-                    Task {
-                      do {
-                        try await reminderManager.save(reminder)
-                      } catch {
-                        errorHandling.handle(error: error)
-                      }
-                    }
-                  }
+                  completeReminder()
                 }
               }
             }
@@ -123,16 +116,7 @@ struct TestingStatusCardView: View {
                 CallToActionButtonView(
                   label: "testing.status.button.complete"
                 ) {
-                  if var reminder = reminderManager.reminder {
-                    reminder.isCompleted = true
-                    Task {
-                      do {
-                        try await reminderManager.save(reminder)
-                      } catch {
-                        errorHandling.handle(error: error)
-                      }
-                    }
-                  }
+                  completeReminder()
                 }
               }
             }
@@ -156,6 +140,19 @@ struct TestingStatusCardView: View {
     .task {
       do {
         try await reminderManager.setupReminders()
+      } catch {
+        errorHandling.handle(error: error)
+      }
+    }
+  }
+
+  private func completeReminder() {
+    guard var reminder = reminderManager.reminder else { return }
+    reminder.isCompleted = true
+    Task {
+      do {
+        try await reminderManager.save(reminder)
+        Analytics.send(.reminderCompleted)
       } catch {
         errorHandling.handle(error: error)
       }
