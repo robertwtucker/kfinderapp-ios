@@ -117,10 +117,10 @@ struct FoodDataCentralServiceTests {
                       "rank": 8800, "unitName": "ug"}}
       ],
       "foodPortions": [
-        {"id": 269081, "gramWeight": 9, "modifier": "1 cracker-size slice",
-         "portionDescription": "Quantity not specified", "sequenceNumber": 1},
-        {"id": 269083, "gramWeight": 113, "modifier": "1 cup, shredded",
-         "portionDescription": "Quantity not specified", "sequenceNumber": 3}
+        {"id": 269085, "gramWeight": 21.0, "modifier": 90000,
+         "portionDescription": "Quantity not specified", "sequenceNumber": 5},
+        {"id": 269081, "gramWeight": 9.0, "modifier": 64017,
+         "portionDescription": "1 cracker-size slice", "sequenceNumber": 1}
       ]
     }
     """
@@ -144,6 +144,25 @@ struct FoodDataCentralServiceTests {
     #expect(food.nutrients?.contains { $0.number == "430" } == true)
     #expect(food.measures?.count == 2)
     #expect(food.measures?.first?.text == "1 cracker-size slice")
+    #expect(food.measures?.last?.text == "Quantity not specified")
+  }
+
+  @Test("uses a text modifier when a portion has no description")
+  func mapsTextModifier() async throws {
+    let (service, _) = makeService()
+    stage(
+      status: 200,
+      body: Data(
+        """
+        {"fdcId": 1, "description": "Kale, raw", "foodNutrients": [],
+         "foodPortions": [
+           {"id": 2, "gramWeight": 21, "modifier": "cup", "sequenceNumber": 1}
+         ]}
+        """.utf8))
+
+    let food = try await service.fetchFood(by: 1)
+
+    #expect(food.measures?.map(\.text) == ["cup"])
   }
 
   @Test("translates 404 into FoodDataCentralError.notFound")

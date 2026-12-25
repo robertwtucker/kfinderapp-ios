@@ -8,8 +8,8 @@ import Foundation
 extension FoodItem {
   // Maps the `/food/{fdcId}?format=full` payload (issue #96). Filters out
   // header rows in `foodNutrients` (Proximates, Minerals, …) that have no
-  // `id`/`amount`, and prefers `modifier` text for portions because the
-  // FNDDS `portionDescription` is usually a generic "Quantity not specified".
+  // `id`/`amount`, and takes portion text from `portionDescription`, which
+  // FNDDS foods use, before `modifier`, which SR Legacy foods use.
   public convenience init(from response: FoodDetailResponse) {
     let dateFormatter = DateFormatter()
     dateFormatter.locale = Locale(identifier: "en_US_POSIX")
@@ -42,8 +42,8 @@ extension FoodItem {
     let measures: [FoodMeasure] = response.foodPortions?
       .sorted { ($0.sequenceNumber ?? .max) < ($1.sequenceNumber ?? .max) }
       .map { portion in
-        let text = portion.modifier?.nonEmpty
-          ?? portion.portionDescription
+        let text = portion.portionDescription?.nonEmpty
+          ?? portion.modifier
           ?? ""
         return FoodMeasure(
           id: portion.id,
