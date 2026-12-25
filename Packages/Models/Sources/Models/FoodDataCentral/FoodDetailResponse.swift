@@ -149,9 +149,17 @@ public struct DetailFoodPortion: Codable, Sendable {
   public let id: Int
   public let gramWeight: Double
   public let measureUnit: DetailMeasureUnit?
+  // FDC encodes `modifier` as a numeric portion code for Survey (FNDDS) foods
+  // and as text for SR Legacy. We only care about the text; a code decodes to
+  // nil.
   public let modifier: String?
   public let portionDescription: String?
   public let sequenceNumber: Int?
+
+  enum CodingKeys: String, CodingKey {
+    case id, gramWeight, measureUnit, modifier, portionDescription
+    case sequenceNumber
+  }
 
   public init(
     id: Int, gramWeight: Double,
@@ -165,6 +173,20 @@ public struct DetailFoodPortion: Codable, Sendable {
     self.modifier = modifier
     self.portionDescription = portionDescription
     self.sequenceNumber = sequenceNumber
+  }
+
+  public init(from decoder: Decoder) throws {
+    let container = try decoder.container(keyedBy: CodingKeys.self)
+    self.id = try container.decode(Int.self, forKey: .id)
+    self.gramWeight = try container.decode(Double.self, forKey: .gramWeight)
+    self.measureUnit = try container.decodeIfPresent(
+      DetailMeasureUnit.self, forKey: .measureUnit)
+    self.modifier = try? container.decodeIfPresent(
+      String.self, forKey: .modifier)
+    self.portionDescription = try container.decodeIfPresent(
+      String.self, forKey: .portionDescription)
+    self.sequenceNumber = try container.decodeIfPresent(
+      Int.self, forKey: .sequenceNumber)
   }
 }
 
