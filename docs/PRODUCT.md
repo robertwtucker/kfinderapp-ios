@@ -6,10 +6,6 @@ Use it to make product decisions, including when an AI agent is doing the work.
 It doesn't track features or their order. Those live in
 [GitHub issues](https://github.com/robertwtucker/kfinderapp-ios/issues).
 
-> **Status: draft.** Items marked _Proposed_ are inferred from the app's current
-> behavior and haven't been confirmed. Open questions are marked **Q2** to
-> **Q6**, each with a suggested answer.
-
 ## Who it's for
 
 KFinder is for people on warfarin or a similar anti-coagulation therapy who
@@ -43,30 +39,28 @@ The core signal is Vitamin K relative to the user's daily target. Favor work
 that helps people reach, see, or trust that signal. Other nutrients are
 supporting detail. Visual polish is optional.
 
-> **Q2. Is the target a level to stay near, or a limit to stay under?** The
-> README promises _consistent_ intake, but the food lists color foods from green
-> (low) to red (75% or more of the target), which reads as "avoid this."
-> _Suggested: a level to stay near. High Vitamin K foods aren't bad, and the app
-> shouldn't imply that they are._
+The target is a level to stay near, not a limit to stay under. Consistent intake
+is the goal. High Vitamin K foods aren't bad, and the app shouldn't imply that
+they are.
 
 ### Inform, don't advise
 
 KFinder shows numbers and their source. It doesn't diagnose, recommend a dose,
-or tell someone to change their treatment. Targets and ranges belong to the user
-and their care team.
+or tell someone to change their treatment.
 
-> **Q3. How far can the app go with INR results?**
-> [#90](https://github.com/robertwtucker/kfinderapp-ios/issues/90) proposes
-> coloring and warnings against a therapeutic range. _Suggested: record results,
-> show trends, and say when a value is outside the range the user entered. Never
-> say why it happened or what to do, beyond contacting their care team._
+- Targets and ranges come from the user, not from KFinder. The one recommended
+  value it offers is the FDA Daily Value for Vitamin K, used as the default
+  daily target and cited in the app.
+- For INR results, the app can record them, show trends, and say when a value is
+  outside the range the user entered. It never says why that happened or what to
+  do, beyond contacting their care team.
 
 ### Be honest about the data
 
 - Nutrient data comes from USDA FoodData Central, and the app says so.
-- _Proposed:_ Missing data, a failed search, and no results are different
+- Missing data, a failed search, and no results are different
   things. Never show one as another.
-- _Proposed:_ Always make clear what amount a number describes, such as 100 g or
+- Always make clear what amount a number describes, such as 100 g or
   a chosen portion.
 
 ### Keep repeat use fast
@@ -86,13 +80,12 @@ very little effort, and the foods that matter should work well offline.
 - User data stays on the user's devices and in their own iCloud account.
 - iCloud storage may be something the user pays for. Don't fill it with data
   they didn't choose to keep.
-- _Proposed:_ Never delete or replace something the user created, including a
+- Never delete or replace something the user created, including a
   reminder, without asking.
-
-> **Q4. Is this a firm privacy promise?** Analytics currently record only that
-> the app launched and that a reminder was added or edited. _Suggested: yes.
-> Foods, Vitamin K totals, INR values, and notes never go to analytics or any
-> KFinder server. Search terms go to FoodData Central only to run the search._
+- Analytics only show how the app is used, to help decide what to work on next.
+  They never include the specifics: foods, Vitamin K totals, INR values, and
+  notes never go to analytics or any KFinder server.
+- Search terms go to FoodData Central only to run the search.
 
 ### Stay current with iOS
 
@@ -104,31 +97,28 @@ when there's a clear benefit.
 
 - Give medical advice or dosing guidance.
 - Replace a care team, or present itself as a medical device.
-
-> **Q5. Which of these are also off the table?** _Suggested: rule out all four._
->
-> - General calorie, macro, or diet tracking
-> - Family sharing or multi-user accounts
-> - A KFinder account or backend server
-> - Ads, or charging for the app (it's free today)
+- Become a general calorie, macro, or diet tracker.
+- Add family sharing or multi-user accounts.
+- Require a KFinder account or run a backend server.
+- Show ads or charge for the app.
 
 ## When principles conflict
 
-> **Q6. What order should win?** _Suggested:_
->
-> 1. Safety and honesty of what's shown
-> 2. Privacy and control of the user's data
-> 3. Speed of everyday use
-> 4. Breadth of features
-> 5. Visual polish
+The higher one wins:
+
+1. Safety and honesty of what's shown
+2. Privacy and control of the user's data
+3. Speed of everyday use
+4. Breadth of features
+5. Visual polish
 
 ## When to ask first
 
-_Proposed._ An agent can decide anything these principles clearly settle. Ask
+An agent can decide anything these principles clearly settle. Ask
 Robert before a change that would:
 
 - Change how health information is worded, colored, or calculated
 - Send data anywhere new, or collect more of it
 - Delete or migrate user data
 - Add something listed under "What KFinder won't do"
-- Go against a principle here, or depend on an open question
+- Go against a principle here, or make a call these principles don't cover
