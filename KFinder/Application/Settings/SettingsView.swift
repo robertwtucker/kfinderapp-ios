@@ -84,7 +84,7 @@ struct SettingsView: View {
     @Bindable var userPrefs = userPreferences
 
     Section("settings.testing") {
-      Toggle(isOn: $userPrefs.setProTimeReminders) {
+      Toggle(isOn: remindersEnabled) {
         Label("settings.testing.reminders.enabled", systemImage: "alarm")
       }
       Stepper(value: $userPrefs.defaultProTimeInterval, in: 2...6) {
@@ -104,6 +104,17 @@ struct SettingsView: View {
         .alignViewAndText(.leading, .trailing)
       }
     }
+  }
+
+  // Reports only the user's own change. `onChange` would also fire when a
+  // change syncs in from another device.
+  private var remindersEnabled: Binding<Bool> {
+    Binding(
+      get: { userPreferences.setProTimeReminders },
+      set: { enabled in
+        userPreferences.setProTimeReminders = enabled
+        Analytics.send(.remindersToggled(enabled: enabled))
+      })
   }
 
   private var aboutSection: some View {

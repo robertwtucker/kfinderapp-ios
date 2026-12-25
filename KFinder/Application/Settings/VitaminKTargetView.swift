@@ -12,6 +12,7 @@ struct VitaminKTargetView: View {
   @Environment(UserPreferences.self) private var userPreferences
 
   @State private var showingVitaminKInfo = false
+  @State private var initialTarget: Double?
   @FocusState private var focusedField: Field?
 
   enum Field: Hashable {
@@ -42,6 +43,12 @@ struct VitaminKTargetView: View {
       }
     }
     .defaultFocus($focusedField, .target)
+    .onAppear { initialTarget = userPreferences.dailyKTarget }
+    .onDisappear {
+      if let initialTarget, initialTarget != userPreferences.dailyKTarget {
+        Analytics.send(.targetChanged)
+      }
+    }
   }
 
   @ViewBuilder

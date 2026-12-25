@@ -191,4 +191,62 @@ struct FoodSearchHelperTests {
     #expect(helper.searchFailed == false)
     #expect(helper.foods.map(\.name) == ["Existing"])
   }
+
+  // MARK: - reportOutcome
+
+  @Test(
+    "reports how a search ended",
+    arguments: [
+      (failed: false, found: true, AnalyticsEvent.SearchOutcome.results),
+      (failed: false, found: false, AnalyticsEvent.SearchOutcome.none),
+      (failed: true, found: false, AnalyticsEvent.SearchOutcome.failed)
+    ])
+  func reportsOutcome(
+    failed: Bool, found: Bool, outcome: AnalyticsEvent.SearchOutcome
+  ) async {
+    var events: [AnalyticsEvent] = []
+    let helper = FoodSearchHelper(report: { events.append($0) })
+    helper.query = "kale"
+    helper.foods = found ? existing : []
+    helper.searchFailed = failed
+    await helper.reportOutcome(after: .zero)
+    #expect(events == [.searchCompleted(outcome)])
+  }
+
+  @Test("reports the same search once")
+  func reportsOnce() async {
+    var events: [AnalyticsEvent] = []
+    let helper = FoodSearchHelper(report: { events.append($0) })
+    helper.query = "kale"
+    helper.foods = existing
+    await helper.reportOutcome(after: .zero)
+    await helper.reportOutcome(after: .zero)
+    #expect(events.count == 1)
+    helper.query = "kiwi"
+    await helper.reportOutcome(after: .zero)
+    #expect(events.count == 2)
+  }
+
+  @Test("doesn't report a query that is too short or still searching")
+  func skipsUnfinished() async {
+    var events: [AnalyticsEvent] = []
+    let helper = FoodSearchHelper(report: { events.append($0) })
+    helper.query = "ka"
+    await helper.reportOutcome(after: .zero)
+    helper.query = "kale"
+    helper.isSearching = true
+    await helper.reportOutcome(after: .zero)
+    #expect(events.isEmpty)
+  }
+
+  @Test("doesn't report a search the user typed past")
+  func skipsCanceled() async {
+    var events: [AnalyticsEvent] = []
+    let helper = FoodSearchHelper(report: { events.append($0) })
+    helper.query = "kale"
+    let task = Task { await helper.reportOutcome(after: .seconds(30)) }
+    task.cancel()
+    await task.value
+    #expect(events.isEmpty)
+  }
 }

@@ -7,7 +7,6 @@ import Models
 import Services
 import SwiftData
 import SwiftUI
-import TelemetryDeck
 
 @main
 struct KFinderApp: App {
@@ -21,9 +20,8 @@ struct KFinderApp: App {
   }
 
   init() {
-    let config = TelemetryDeck.Config(appID: Secrets.TelemetryDeck.appId!)
-    TelemetryDeck.initialize(config: config)
-    TelemetryDeck.signal("app.launched")
+    Analytics.start()
+    Analytics.send(.appLaunched)
 
     do {
       container = try ModelContainer(

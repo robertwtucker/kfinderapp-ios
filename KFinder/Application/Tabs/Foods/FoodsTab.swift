@@ -6,7 +6,6 @@
 import DesignSystem
 import OSLog
 import SwiftUI
-import TelemetryDeck
 
 enum SearchScope: String, CaseIterable {
   case fdc = "FoodData Central"
@@ -47,7 +46,10 @@ struct FoodsTab: View {
                 // Safe outside `.task(id:)`: if the query changes meanwhile,
                 // search() discards this retry's result.
                 Button("foods.search.retry") {
-                  Task { await helper.search() }
+                  Task {
+                    await helper.search()
+                    await helper.reportOutcome()
+                  }
                 }
               }
             } else {
@@ -67,6 +69,7 @@ struct FoodsTab: View {
     .disableAutocorrection(true)
     .task(id: helper.query) {
       await helper.search()
+      await helper.reportOutcome()
     }
   }
 }

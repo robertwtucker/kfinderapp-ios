@@ -61,7 +61,7 @@ struct RecentFoodsListView: View {
         }
       }
       .navigationDestination(item: $navigationTarget) { food in
-        FoodDetailView(food: food)
+        FoodDetailView(food: food, source: .recent)
       }
       .alert(
         "foods.recent.fetch.error",
