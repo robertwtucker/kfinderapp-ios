@@ -6,6 +6,8 @@ This file provides guidance to AI coding agents when working with code in this r
 
 KFinder is a SwiftUI iOS app for anti-coagulation therapy management — helping users track Vitamin K intake and PT/INR blood test reminders. It uses the USDA FoodData Central API for food/nutrient data.
 
+Read [docs/PRODUCT.md](docs/PRODUCT.md) before making a product decision. It covers who the app is for, its principles, what it won't do, and when to ask first.
+
 ## Build, Test, and Apple Platform Development
 
 **Prefer XcodeBuildMCP** for all iOS/macOS/watchOS/tvOS/visionOS work (build, test, run, debug, log, UI automation, simulator/device management).
