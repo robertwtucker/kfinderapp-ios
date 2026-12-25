@@ -149,9 +149,9 @@ public struct DetailFoodPortion: Codable, Sendable {
   public let id: Int
   public let gramWeight: Double
   public let measureUnit: DetailMeasureUnit?
-  // FDC encodes `modifier` as a numeric portion code for Survey (FNDDS) foods
-  // and as text for SR Legacy. We only care about the text; a code decodes to
-  // nil.
+  // Text for SR Legacy foods. For Survey (FNDDS) foods it's a portion code,
+  // which FDC sends as a string in the 2024 release and as a number in the
+  // 2022 release. A number decodes to nil; `portionDescription` has the text.
   public let modifier: String?
   public let portionDescription: String?
   public let sequenceNumber: Int?

@@ -119,7 +119,7 @@ struct FoodDataCentralServiceTests {
       "foodPortions": [
         {"id": 269085, "gramWeight": 21.0, "modifier": 90000,
          "portionDescription": "Quantity not specified", "sequenceNumber": 5},
-        {"id": 269081, "gramWeight": 9.0, "modifier": 64017,
+        {"id": 269081, "gramWeight": 9.0, "modifier": "64017",
          "portionDescription": "1 cracker-size slice", "sequenceNumber": 1}
       ]
     }
