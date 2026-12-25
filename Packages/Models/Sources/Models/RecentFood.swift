@@ -17,6 +17,10 @@ import SwiftData
   public var dataType: String = ""
   public var vitaminKPer100g: Double?
   public var viewedAt: Date = Date.now
+  // Added after 1.4. All nil on a food saved before then, until it's reopened.
+  public var reportsVitaminK: Bool?
+  public var portionGrams: Double?
+  public var portionMeasure: String?
 
   public init(
     fdcId: Int,
@@ -34,15 +38,23 @@ import SwiftData
     self.viewedAt = viewedAt
   }
 
-  public convenience init(from food: FoodItem, vitaminKPer100g: Double?) {
+  public convenience init(from food: FoodItem) {
     self.init(
       fdcId: food.id,
       name: food.name,
       category: food.category,
       dataType: food.dataType,
-      vitaminKPer100g: vitaminKPer100g,
       viewedAt: .now
     )
+    updateVitaminK(from: food)
+  }
+
+  public func updateVitaminK(from food: FoodItem) {
+    let portion = food.defaultPortion
+    vitaminKPer100g = Self.vitaminKPer100g(from: food.nutrients)
+    reportsVitaminK = food.reportsVitaminK
+    portionGrams = portion?.gramWeight
+    portionMeasure = portion?.measure
   }
 
   // FDC nutrient numbers 428/429/430 are the vitamin K family

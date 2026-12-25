@@ -13,7 +13,7 @@ struct FoodNutrientListView: View {
     let displayHelper = FoodDisplayHelper(food)
 
     List {
-      Section("foods.nutrient.k") {
+      Section {
         let kNutrients = displayHelper.nutrientsWithVitaminK
         if kNutrients.isEmpty {
           Text("foods.nutrient.none")
@@ -22,6 +22,10 @@ struct FoodNutrientListView: View {
             foodNutrientRow(kNutrient)
           }
         }
+      } header: {
+        Text("foods.nutrient.k")
+      } footer: {
+        Text("foods.vitamink.source")
       }
       Section("foods.nutrient.other") {
         let otherNutrients = displayHelper.nutrientsOtherThanVitaminK

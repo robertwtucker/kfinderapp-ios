@@ -39,6 +39,8 @@ struct FoodDetailView: View {
           .font(.headline)
         Text(helper.extra)
           .font(.callout)
+        Text(food.vitaminKServing.summary)
+          .font(.headline)
         HStack {
           Text(helper.citation).font(.footnote)
           Spacer()
@@ -54,15 +56,13 @@ struct FoodDetailView: View {
         hasReportedOpen = true
         Analytics.send(.foodOpened(source))
       }
-      let vitaminKPer100g = helper.sumOfVitaminKValues
       if let stored = recents.first {
         logger.debug("Updating recent food: '[\(food.id)]  \(food.name)'")
         stored.viewedAt = .now
-        stored.vitaminKPer100g = vitaminKPer100g
+        stored.updateVitaminK(from: food)
       } else {
         logger.debug("Storing new recent food: '[\(food.id)]  \(food.name)'")
-        context.insert(
-          RecentFood(from: food, vitaminKPer100g: vitaminKPer100g))
+        context.insert(RecentFood(from: food))
       }
       try? context.save()
       // Write-time prune — bounds the store, not the fetch (#95).

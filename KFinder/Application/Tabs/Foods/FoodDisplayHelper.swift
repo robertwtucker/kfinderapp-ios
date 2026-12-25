@@ -32,23 +32,11 @@ import Models
       "\(food.dataType)/\(food.id)/Pub:\(dateFormatter.string(from: publicationDate))"
   }
 
-  public func vitaminKAsPercent(of target: Int) -> Double {
-    if sumOfVitaminKValues > 0 {
-      return sumOfVitaminKValues / Double(target)
-    } else {
-      return 0
-    }
-  }
-
   public var nutrientsWithVitaminK: [FoodNutrient] {
     food.nutrients?.filter(\.isVitaminK) ?? []
   }
 
   public var nutrientsOtherThanVitaminK: [FoodNutrient] {
     food.nutrients?.filter { !$0.isVitaminK } ?? []
-  }
-
-  public var sumOfVitaminKValues: Double {
-    RecentFood.vitaminKPer100g(from: food.nutrients) ?? 0
   }
 }
