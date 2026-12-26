@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [v1.5.0] - 2026-12-26
+
 ### Added
 
 - Usage analytics report how searches end, whether a food was opened from search or Recent Foods, completed tests, reminders turned on or off, and target changes. They never include foods, search terms, or health values. ([#164](https://github.com/robertwtucker/kfinderapp-ios/pull/164))
@@ -240,7 +242,8 @@ Initial prototype with basic search and display
   [CocoaPods](https://cocoapods.org/about) for dependency management
 - Replaced CoreData with [Realm](https://realm.io/)
 
-[Unreleased]: https://github.com/robertwtucker/kfinderapp-ios/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/robertwtucker/kfinderapp-ios/compare/v1.5.0...HEAD
+[v1.5.0]: https://github.com/robertwtucker/kfinderapp-ios/compare/v1.4.0...v1.5.0
 [v1.4.0]: https://github.com/robertwtucker/kfinderapp-ios/compare/v1.3.0...v1.4.0
 [v1.3.0]: https://github.com/robertwtucker/kfinderapp-ios/compare/v1.2.1...v1.3.0
 [v1.2.1]: https://github.com/robertwtucker/kfinderapp-ios/compare/v1.2.0...v1.2.1
