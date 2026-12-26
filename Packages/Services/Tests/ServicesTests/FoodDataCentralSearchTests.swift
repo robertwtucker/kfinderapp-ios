@@ -113,8 +113,9 @@ extension FoodDataCentralServiceTests {
       #expect(body.query == "olive oil")
       #expect(body.dataType == [.survey])
       #expect(body.requireAllWords == true)
-      #expect(body.sortBy == .description)
-      #expect(body.sortOrder == .ascending)
+      // No sort means FDC's best-match order.
+      #expect(body.sortBy == nil)
+      #expect(body.sortOrder == nil)
     }
 
     @Test("retries once after an HTML 400 and returns the retry's result")

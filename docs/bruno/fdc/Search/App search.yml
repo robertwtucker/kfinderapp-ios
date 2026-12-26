@@ -12,8 +12,6 @@ http:
       {
         "query": "{{query}}",
         "dataType": ["Survey (FNDDS)"],
-        "sortBy": "lowercaseDescription.keyword",
-        "sortOrder": "asc",
         "requireAllWords": true
       }
   auth: inherit
