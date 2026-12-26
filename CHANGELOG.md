@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 
+- Food search lists the best matches first instead of A to Z. KFinder shows the first 50 matches, so a search for "spinach" used to leave out "Spinach, raw".
 - Food searches no longer fail about half the time. FoodData Central rejects many searches with parentheses in the URL, so KFinder now sends the search in the request body. ([#170](https://github.com/robertwtucker/kfinderapp-ios/pull/170))
 - Searches with more than one word reach FoodData Central as typed, and only show foods that match every word, so "olive oil" finds olive oil. ([#170](https://github.com/robertwtucker/kfinderapp-ios/pull/170))
 - The top of the food details screen scrolls with the nutrients, so large accessibility text sizes no longer cut off the portion or the food's other details. ([#168](https://github.com/robertwtucker/kfinderapp-ios/pull/168))

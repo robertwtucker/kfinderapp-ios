@@ -116,12 +116,12 @@ public struct FoodDataCentralService {
   // Sent as a POST because FDC rejects about half of GET searches whose URL
   // contains parentheses, as in "Survey (FNDDS)", with an HTML 400.
   // `requireAllWords` keeps a search for "olive oil" from matching every food
-  // with either word, which pushes "Olive oil" off the first page.
+  // with either word. Leaving out `sortBy` keeps FDC's best-match order: only
+  // the first 50 foods come back, and A to Z leaves "Spinach, raw" out of a
+  // search for "spinach".
   private func buildSearchURLRequest(with query: String) throws -> URLRequest {
     let criteria = FoodSearchCriteria(
-      query: query, dataType: [.survey],
-      sortBy: .description, sortOrder: .ascending,
-      requireAllWords: true)
+      query: query, dataType: [.survey], requireAllWords: true)
     var request = URLRequest(url: baseURL!.appending(path: "/foods/search"))
     request.httpMethod = "POST"
     request.httpBody = try JSONEncoder().encode(criteria)
