@@ -32,11 +32,10 @@ public struct FoodDataCentralService {
   }
 
   // Throws `CancellationError` if the calling task is canceled, otherwise a
-  // `FoodDataCentralError`. Transport and status failures are retried once:
-  // FDC intermittently answers identical requests with an HTML 400, and a
-  // second attempt usually succeeds (#127). Decoding failures aren't retried.
+  // `FoodDataCentralError`. Transport and status failures are retried once,
+  // because FDC can fail intermittently (#127). Decoding failures aren't retried.
   public func searchFoods(for query: String) async throws -> FoodSearchResult {
-    let request = buildSearchURLRequest(
+    let request = try buildSearchURLRequest(
       with: query.trimmingCharacters(in: [" "]))
     do {
       return try await performSearch(request)
@@ -114,23 +113,19 @@ public struct FoodDataCentralService {
     }
   }
 
-  private func buildSearchURLRequest(with query: String) -> URLRequest {
-    let encodedQuery =
-      query.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
-    let dataTypes = "\(FoodSearchCriteria.DataSet.survey.rawValue)"
-    let url = baseURL!.appending(path: "/foods/search")
-    let queryItems = [
-      URLQueryItem(name: "dataType", value: dataTypes),
-      URLQueryItem(
-        name: "sortBy", value: FoodSearchCriteria.SortBy.description.rawValue),
-      URLQueryItem(
-        name: "sortOrder",
-        value: FoodSearchCriteria.SortOrder.ascending.rawValue),
-      URLQueryItem(name: "requireAllWords", value: "false"),
-      URLQueryItem(name: "query", value: encodedQuery)
-    ]
-    var request = URLRequest(url: url.appending(queryItems: queryItems))
-    request.httpMethod = "GET"
+  // Sent as a POST because FDC rejects about half of GET searches whose URL
+  // contains parentheses, as in "Survey (FNDDS)", with an HTML 400.
+  // `requireAllWords` keeps a search for "olive oil" from matching every food
+  // with either word, which pushes "Olive oil" off the first page.
+  private func buildSearchURLRequest(with query: String) throws -> URLRequest {
+    let criteria = FoodSearchCriteria(
+      query: query, dataType: [.survey],
+      sortBy: .description, sortOrder: .ascending,
+      requireAllWords: true)
+    var request = URLRequest(url: baseURL!.appending(path: "/foods/search"))
+    request.httpMethod = "POST"
+    request.httpBody = try JSONEncoder().encode(criteria)
+    request.setValue("application/json", forHTTPHeaderField: "Content-Type")
     request.setValue(apiKey, forHTTPHeaderField: apiKeyHeader)
     return request
   }

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Food searches no longer fail about half the time. FoodData Central rejects many searches with parentheses in the URL, so KFinder now sends the search in the request body. ([#170](https://github.com/robertwtucker/kfinderapp-ios/pull/170))
+- Searches with more than one word reach FoodData Central as typed, and only show foods that match every word, so "olive oil" finds olive oil. ([#170](https://github.com/robertwtucker/kfinderapp-ios/pull/170))
+
 ## [v1.5.0] - 2026-12-25
 
 ### Added

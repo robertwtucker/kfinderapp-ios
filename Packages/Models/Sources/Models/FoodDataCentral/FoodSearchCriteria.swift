@@ -40,6 +40,24 @@ public struct FoodSearchCriteria: Codable, Sendable {
   public let sortBy: SortBy?
   // Optional. The sort direction for the results. Only applicable if sortBy is specified.
   public let sortOrder: SortOrder?
+  // Optional. When true, only foods that match every word in the query are returned.
+  public let requireAllWords: Bool?
   // Optional. Filter results based on the brand owner of the food. Only applies to Branded Foods.
   public let brandOwner: String?
+
+  public init(
+    query: String, dataType: [DataSet]? = nil,
+    pageSize: Int? = nil, pageNumber: Int? = nil,
+    sortBy: SortBy? = nil, sortOrder: SortOrder? = nil,
+    requireAllWords: Bool? = nil, brandOwner: String? = nil
+  ) {
+    self.query = query
+    self.dataType = dataType
+    self.pageSize = pageSize
+    self.pageNumber = pageNumber
+    self.sortBy = sortBy
+    self.sortOrder = sortOrder
+    self.requireAllWords = requireAllWords
+    self.brandOwner = brandOwner
+  }
 }

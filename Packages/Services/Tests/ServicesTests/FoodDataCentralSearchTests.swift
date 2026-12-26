@@ -13,6 +13,30 @@ private final class Counter: @unchecked Sendable {
   var value = 0
 }
 
+// Keeps the last request seen by the stub, with its body.
+private final class RequestRecorder: @unchecked Sendable {
+  var request: URLRequest?
+  var body: Data?
+
+  func record(_ request: URLRequest) {
+    self.request = request
+    body = request.httpBody ?? request.httpBodyStream.map(Self.read)
+  }
+
+  // URLSession hands a URLProtocol the body as a stream, not as `httpBody`.
+  private static func read(_ stream: InputStream) -> Data {
+    stream.open()
+    defer { stream.close() }
+    var data = Data()
+    var buffer = [UInt8](repeating: 0, count: 1024)
+    while true {
+      let count = stream.read(&buffer, maxLength: buffer.count)
+      guard count > 0 else { return data }
+      data.append(buffer, count: count)
+    }
+  }
+}
+
 // Nested in the `.serialized` fetchFood suite so the two never race on the
 // shared `MockURLProtocol.responder`.
 extension FoodDataCentralServiceTests {
@@ -59,6 +83,38 @@ extension FoodDataCentralServiceTests {
       let result = try await makeService().searchFoods(for: "kale")
       #expect(result.foods?.first?.description == "Kale, raw")
       #expect(requests.value == 1)
+    }
+
+    @Test("sends the criteria as a POST body, with no parentheses in the URL")
+    func sendsPost() async throws {
+      let recorder = RequestRecorder()
+      MockURLProtocol.responder = { request in
+        recorder.record(request)
+        let response = HTTPURLResponse(
+          url: request.url!, statusCode: 200,
+          httpVersion: nil, headerFields: nil)!
+        return MockResponse(
+          response: response, data: Self.searchJSON, error: nil)
+      }
+
+      _ = try await makeService().searchFoods(for: " olive oil ")
+
+      let request = try #require(recorder.request)
+      #expect(request.httpMethod == "POST")
+      #expect(
+        request.url?.absoluteString
+          == "https://api.nal.usda.gov/fdc/v1/foods/search")
+      #expect(
+        request.value(forHTTPHeaderField: "Content-Type") == "application/json")
+      #expect(request.value(forHTTPHeaderField: "X-Api-Key") == "test-key")
+
+      let body = try JSONDecoder().decode(
+        FoodSearchCriteria.self, from: try #require(recorder.body))
+      #expect(body.query == "olive oil")
+      #expect(body.dataType == [.survey])
+      #expect(body.requireAllWords == true)
+      #expect(body.sortBy == .description)
+      #expect(body.sortOrder == .ascending)
     }
 
     @Test("retries once after an HTML 400 and returns the retry's result")
