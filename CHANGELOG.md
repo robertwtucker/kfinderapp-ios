@@ -24,6 +24,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 
+- Food searches no longer fail about half the time. FoodData Central rejects many searches with parentheses in the URL, so KFinder now sends the search in the request body.
+- Searches with more than one word reach FoodData Central as typed, and only show foods that match every word, so "olive oil" finds olive oil.
 - The top of the food details screen scrolls with the nutrients, so large accessibility text sizes no longer cut off the portion or the food's other details. ([#168](https://github.com/robertwtucker/kfinderapp-ios/pull/168))
 - Recent foods saved from FoodData Central's 2022 release open again, instead of showing "Couldn't load food details". ([#164](https://github.com/robertwtucker/kfinderapp-ios/pull/164))
 - A food with less than 1% of the target no longer looks the same as a food with no Vitamin K, and missing Vitamin K data is no longer shown as zero. ([#161](https://github.com/robertwtucker/kfinderapp-ios/issues/161))

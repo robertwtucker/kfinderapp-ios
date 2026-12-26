@@ -4,24 +4,18 @@ info:
   seq: 1
 
 http:
-  method: GET
-  url: "{{baseUrl}}/v1/foods/search?dataType=Survey (FNDDS)&sortBy=lowercaseDescription.keyword&sortOrder=asc&requireAllWords=false&query={{query}}"
-  params:
-    - name: dataType
-      value: Survey (FNDDS)
-      type: query
-    - name: sortBy
-      value: lowercaseDescription.keyword
-      type: query
-    - name: sortOrder
-      value: asc
-      type: query
-    - name: requireAllWords
-      value: "false"
-      type: query
-    - name: query
-      value: "{{query}}"
-      type: query
+  method: POST
+  url: "{{baseUrl}}/v1/foods/search"
+  body:
+    type: json
+    data: |-
+      {
+        "query": "{{query}}",
+        "dataType": ["Survey (FNDDS)"],
+        "sortBy": "lowercaseDescription.keyword",
+        "sortOrder": "asc",
+        "requireAllWords": true
+      }
   auth: inherit
 
 runtime:
@@ -43,7 +37,5 @@ settings:
   forwardAuthorizationHeader: true
 
 docs: |-
-  Exactly what `FoodDataCentralService.searchFoods(for:)` sends. This is the
-  request that intermittently returned an nginx `400 Bad Request` HTML page
-  on 2026-12-04 (see #127). Send it several times to check whether it's still
-  happening.
+  Exactly what `FoodDataCentralService.searchFoods(for:)` sends. A POST keeps
+  the parentheses in `Survey (FNDDS)` out of the URL; see "Search (GET)".
