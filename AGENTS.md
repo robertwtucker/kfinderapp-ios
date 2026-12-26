@@ -91,6 +91,15 @@ bundle exec fastlane beta
 
 Capture screenshots by hand on the simulator; there is no fastlane lane for them. The listing uses four screens: Home (with a test reminder and recent foods), Foods searching "beets", that food's detail, and Add Test Reminder. Searches need a working `FDC_API_KEY`.
 
+App Store Connect requires one size for each device family, and the simulator captures at the device's native resolution:
+
+| Listing tab | Simulator | Size (portrait) |
+| --- | --- | --- |
+| iPhone with Dynamic Island (medium display) | iPhone 18 Pro | 1206 × 2622 |
+| iPad 13" display | iPad Pro 13-inch (M5) | 2064 × 2752 |
+
+The README images are the iPhone captures scaled to 330 × 717.
+
 ```bash
 UDID=<simulator udid>   # xcrun simctl list devices available
 
