@@ -96,9 +96,14 @@ UDID=<simulator udid>   # xcrun simctl list devices available
 
 # Before launching: allow Reminders without a prompt and set a clean status bar
 xcrun simctl privacy "$UDID" grant reminders dev.eclectic.KFinder
-xcrun simctl status_bar "$UDID" override --time 2007-01-09T09:41:00.000-05:00 \
+
+# The simulator shows the time in the host's time zone, so pin 9:41 with the
+# host's UTC offset on that date (not today's, which may be daylight time).
+# A full battery that is discharging draws plainly; "charged" adds a green bolt.
+OFFSET=$(date -j -f '%Y-%m-%dT%H:%M:%S' 2007-01-09T09:41:00 +%z)
+xcrun simctl status_bar "$UDID" override --time "2007-01-09T09:41:00.000$OFFSET" \
   --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active \
-  --cellularBars 4 --operatorName '' --batteryState charged --batteryLevel 100
+  --cellularBars 4 --operatorName '' --batteryState discharging --batteryLevel 100
 
 # Navigate to each screen, then capture it. A device with more than one
 # display (iPhone Duo) needs --display; `enumerate` lists the screen IDs.

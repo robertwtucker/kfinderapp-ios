@@ -131,10 +131,12 @@ struct TestingStatusCardView: View {
     )
     .sheet(isPresented: $shouldShowAddView) {
       AddTestReminderView()
+        .presentationSizing(.page)
     }
     .sheet(isPresented: $shouldShowEditView) {
       if let reminder = reminderManager.reminder {
         EditTestReminderView(reminder)
+          .presentationSizing(.page)
       }
     }
     .task {
