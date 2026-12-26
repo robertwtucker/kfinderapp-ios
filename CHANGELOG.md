@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Food searches no longer fail about half the time. FoodData Central rejects many searches with parentheses in the URL, so KFinder now sends the search in the request body. ([#170](https://github.com/robertwtucker/kfinderapp-ios/pull/170))
+- Searches with more than one word reach FoodData Central as typed, and only show foods that match every word, so "olive oil" finds olive oil. ([#170](https://github.com/robertwtucker/kfinderapp-ios/pull/170))
+
+## [v1.5.0] - 2026-12-25
+
 ### Added
 
 - Usage analytics report how searches end, whether a food was opened from search or Recent Foods, completed tests, reminders turned on or off, and target changes. They never include foods, search terms, or health values. ([#164](https://github.com/robertwtucker/kfinderapp-ios/pull/164))
@@ -24,8 +31,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 
-- Food searches no longer fail about half the time. FoodData Central rejects many searches with parentheses in the URL, so KFinder now sends the search in the request body. ([#170](https://github.com/robertwtucker/kfinderapp-ios/pull/170))
-- Searches with more than one word reach FoodData Central as typed, and only show foods that match every word, so "olive oil" finds olive oil. ([#170](https://github.com/robertwtucker/kfinderapp-ios/pull/170))
+- On iPad, the test reminder sheets open tall enough to show Cancel and Save without scrolling.
 - The top of the food details screen scrolls with the nutrients, so large accessibility text sizes no longer cut off the portion or the food's other details. ([#168](https://github.com/robertwtucker/kfinderapp-ios/pull/168))
 - Recent foods saved from FoodData Central's 2022 release open again, instead of showing "Couldn't load food details". ([#164](https://github.com/robertwtucker/kfinderapp-ios/pull/164))
 - A food with less than 1% of the target no longer looks the same as a food with no Vitamin K, and missing Vitamin K data is no longer shown as zero. ([#161](https://github.com/robertwtucker/kfinderapp-ios/issues/161))
@@ -242,7 +248,8 @@ Initial prototype with basic search and display
   [CocoaPods](https://cocoapods.org/about) for dependency management
 - Replaced CoreData with [Realm](https://realm.io/)
 
-[Unreleased]: https://github.com/robertwtucker/kfinderapp-ios/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/robertwtucker/kfinderapp-ios/compare/v1.5.0...HEAD
+[v1.5.0]: https://github.com/robertwtucker/kfinderapp-ios/compare/v1.4.0...v1.5.0
 [v1.4.0]: https://github.com/robertwtucker/kfinderapp-ios/compare/v1.3.0...v1.4.0
 [v1.3.0]: https://github.com/robertwtucker/kfinderapp-ios/compare/v1.2.1...v1.3.0
 [v1.2.1]: https://github.com/robertwtucker/kfinderapp-ios/compare/v1.2.0...v1.2.1
