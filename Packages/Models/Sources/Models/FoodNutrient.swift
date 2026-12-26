@@ -52,7 +52,14 @@ import SwiftData
     }
   }
 
-  public var unitValue: String {
-    return "\(String(format: "%.f", value)) \(unitOfMeasure)"
+  /// FoodData Central reports `value` per 100 g. This is the amount in `grams`
+  /// of the food, rounded the way it's shown.
+  public func amount(forGrams grams: Double) -> Double {
+    Self.rounded(value * grams / 100)
+  }
+
+  // One decimal place below 10, none above.
+  static func rounded(_ amount: Double) -> Double {
+    amount < 10 ? (amount * 10).rounded() / 10 : amount.rounded()
   }
 }

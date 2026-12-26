@@ -49,8 +49,7 @@ public struct VitaminKServing: Equatable, Sendable {
       return
     }
     let exact = per100g * gramWeight / 100
-    // One decimal place below 10 µg, none above.
-    let rounded = exact < 10 ? (exact * 10).rounded() / 10 : exact.rounded()
+    let rounded = FoodNutrient.rounded(exact)
     micrograms = rounded
     isTrace = exact > 0 && rounded < 1
     level = hasPortion && exact > 0 ? Level(micrograms: rounded) : nil

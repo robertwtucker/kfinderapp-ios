@@ -65,28 +65,17 @@ struct FoodNutrientTests {
     }
   }
 
-  @Suite("unitValue")
-  struct UnitValue {
-    @Test("formats integer value with unit")
-    func integerValue() {
-      let nutrient = FoodNutrient(
-        number: "208", name: "Energy", unitName: "KCAL", value: 271)
-      #expect(nutrient.unitValue == "271 kcal")
+  @Test("amount scales to the portion, with one decimal place below 10")
+  func amount() {
+    func amount(per100g: Double, grams: Double) -> Double {
+      FoodNutrient(
+        number: "430", name: "Vitamin K", unitName: "UG", value: per100g
+      ).amount(forGrams: grams)
     }
-
-    @Test("rounds fractional values")
-    func roundedValue() {
-      let nutrient = FoodNutrient(
-        number: "317", name: "Selenium", unitName: "UG", value: 14.5)
-      #expect(nutrient.unitValue == "14 µg")
-    }
-
-    @Test("formats zero value")
-    func zeroValue() {
-      let nutrient = FoodNutrient(
-        number: "262", name: "Caffeine", unitName: "MG", value: 0.0)
-      #expect(nutrient.unitValue == "0 mg")
-    }
+    #expect(amount(per100g: 866, grams: 75) == 650)
+    #expect(amount(per100g: 7.4, grams: 20) == 1.5)
+    #expect(amount(per100g: 271, grams: 100) == 271)
+    #expect(amount(per100g: 0.02, grams: 50) == 0)
   }
 
   @Suite("init from SearchFoodNutrient")

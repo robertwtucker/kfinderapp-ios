@@ -11,6 +11,7 @@ struct FoodNutrientListView: View {
 
   var body: some View {
     let displayHelper = FoodDisplayHelper(food)
+    let serving = food.vitaminKServing
 
     List {
       Section {
@@ -19,7 +20,7 @@ struct FoodNutrientListView: View {
           Text("foods.nutrient.none")
         } else {
           ForEach(kNutrients) { kNutrient in
-            foodNutrientRow(kNutrient)
+            foodNutrientRow(kNutrient, grams: serving.gramWeight)
           }
         }
       } header: {
@@ -27,24 +28,26 @@ struct FoodNutrientListView: View {
       } footer: {
         Text("foods.vitamink.source")
       }
-      Section("foods.nutrient.other") {
+      Section("foods.nutrient.other \(serving.portion)") {
         let otherNutrients = displayHelper.nutrientsOtherThanVitaminK
         if otherNutrients.isEmpty {
           Text("foods.nutrient.none")
         } else {
           ForEach(otherNutrients) { otherNutrient in
-            foodNutrientRow(otherNutrient)
+            foodNutrientRow(otherNutrient, grams: serving.gramWeight)
           }
         }
       }
     }
   }
 
-  private func foodNutrientRow(_ nutrient: FoodNutrient) -> some View {
+  private func foodNutrientRow(
+    _ nutrient: FoodNutrient, grams: Double
+  ) -> some View {
     HStack {
       Text(nutrient.name)
       Spacer()
-      Text(nutrient.unitValue)
+      Text(nutrient.amountText(forGrams: grams))
     }
   }
 }

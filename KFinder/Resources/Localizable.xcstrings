@@ -85,22 +85,23 @@
         }
       }
     },
-    "foods.nutrient.other" : {
+    "foods.nutrient.other %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Other Nutrients"
+            "value" : "Other Nutrients per %@"
           }
         }
       }
     },
-    "foods.portion.default" : {
+    "foods.nutrient.under %@ %@" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "100g"
+            "value" : "under %1$@ %2$@"
           }
         }
       }
