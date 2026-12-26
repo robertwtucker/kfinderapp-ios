@@ -49,7 +49,9 @@ struct FoodDetailView: View {
             .padding(.top, 4)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .listRowInsets(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 8))
+        // Lines up with the section headings. Closer to the edge, the row's
+        // rounded corner clips the last line on iOS 27.
+        .listRowInsets(EdgeInsets(top: 0, leading: 20, bottom: 0, trailing: 20))
         .listRowBackground(Color.clear)
       }
       FoodNutrientSections(food: food)
