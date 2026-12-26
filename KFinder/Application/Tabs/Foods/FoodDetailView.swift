@@ -31,23 +31,28 @@ struct FoodDetailView: View {
   var body: some View {
     let helper = FoodDisplayHelper(food)
 
-    VStack {
-      VStack(alignment: .leading, spacing: .foodComponentPadding) {
-        Text(food.name)
-          .font(.title)
-        Text(helper.category)
-          .font(.headline)
-        Text(helper.extra)
-          .font(.callout)
-        Text(food.vitaminKServing.summary)
-          .font(.headline)
-        Text(helper.citation)
-          .font(.footnote)
-          .padding(.top, 4)
+    // The header is a row of the list so that it scrolls. Pinned above the
+    // list, it cut off its text at large accessibility sizes.
+    List {
+      Section {
+        VStack(alignment: .leading, spacing: .foodComponentPadding) {
+          Text(food.name)
+            .font(.title)
+          Text(helper.category)
+            .font(.headline)
+          Text(helper.extra)
+            .font(.callout)
+          Text(food.vitaminKServing.summary)
+            .font(.headline)
+          Text(helper.citation)
+            .font(.footnote)
+            .padding(.top, 4)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .listRowInsets(EdgeInsets(top: 0, leading: 8, bottom: 0, trailing: 8))
+        .listRowBackground(Color.clear)
       }
-      .frame(maxWidth: .infinity, alignment: .leading)
-      .padding(.horizontal, 24)
-      FoodNutrientListView(food: food)
+      FoodNutrientSections(food: food)
     }
     .onAppear {
       // Switching tabs and back runs this again for the same open.
