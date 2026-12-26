@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Changed
 
+- Food details show every nutrient for the same portion as the Vitamin K line, and no longer show a separate "100g". A food with no default portion still shows amounts per 100 g. ([#167](https://github.com/robertwtucker/kfinderapp-ios/pull/167))
 - Food lists, Recent Foods, and food details show the Vitamin K in USDA's default portion with a Low, Medium, or High level from the FDA's general guide. The icon no longer goes from green to red, and it fills by the portion's share of the daily target. ([#161](https://github.com/robertwtucker/kfinderapp-ios/issues/161))
 - Updated TelemetryDeck/SwiftSDK to v3.0.2. Building now needs Xcode 26. ([#164](https://github.com/robertwtucker/kfinderapp-ios/pull/164))
 - Docs-only pushes and pull requests skip the macOS CI build. ([#160](https://github.com/robertwtucker/kfinderapp-ios/pull/160))

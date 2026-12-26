@@ -41,12 +41,11 @@ struct FoodDetailView: View {
           .font(.callout)
         Text(food.vitaminKServing.summary)
           .font(.headline)
-        HStack {
-          Text(helper.citation).font(.footnote)
-          Spacer()
-          Text("foods.portion.default").font(.headline)
-        }.padding(.top, 4)
+        Text(helper.citation)
+          .font(.footnote)
+          .padding(.top, 4)
       }
+      .frame(maxWidth: .infinity, alignment: .leading)
       .padding(.horizontal, 24)
       FoodNutrientListView(food: food)
     }

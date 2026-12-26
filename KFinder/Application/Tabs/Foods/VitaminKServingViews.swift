@@ -23,7 +23,8 @@ extension VitaminKServing {
     return String(localized: "foods.vitamink.level \(level.name) \(perPortion)")
   }
 
-  private var portion: String {
+  /// For example, "78 g" or "1 slice (21 g)".
+  var portion: String {
     let grams = Self.format(gramWeight)
     guard let measure else {
       return String(localized: "foods.portion.grams \(grams)")
@@ -31,8 +32,22 @@ extension VitaminKServing {
     return String(localized: "foods.portion.measure \(measure) \(grams)")
   }
 
-  private static func format(_ value: Double) -> String {
+  fileprivate static func format(_ value: Double) -> String {
     value.formatted(.number.precision(.fractionLength(0...1)))
+  }
+}
+
+extension FoodNutrient {
+  /// For example, "58 µg". An amount that would round to zero says so, since
+  /// zero means there is none.
+  func amountText(forGrams grams: Double) -> String {
+    let amount = self.amount(forGrams: grams)
+    if amount == 0 && value > 0 {
+      return String(
+        localized:
+          "foods.nutrient.under \(VitaminKServing.format(0.1)) \(unitOfMeasure)")
+    }
+    return "\(VitaminKServing.format(amount)) \(unitOfMeasure)"
   }
 }
 
