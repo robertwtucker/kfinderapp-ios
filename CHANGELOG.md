@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [v1.5.1] - 2026-12-26
+
 ### Fixed
 
 - Food search lists the best matches first instead of A to Z. KFinder shows the first 50 matches, so a search for "spinach" used to leave out "Spinach, raw". ([#171](https://github.com/robertwtucker/kfinderapp-ios/pull/171))
@@ -249,7 +251,8 @@ Initial prototype with basic search and display
   [CocoaPods](https://cocoapods.org/about) for dependency management
 - Replaced CoreData with [Realm](https://realm.io/)
 
-[Unreleased]: https://github.com/robertwtucker/kfinderapp-ios/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/robertwtucker/kfinderapp-ios/compare/v1.5.1...HEAD
+[v1.5.1]: https://github.com/robertwtucker/kfinderapp-ios/compare/v1.5.0...v1.5.1
 [v1.5.0]: https://github.com/robertwtucker/kfinderapp-ios/compare/v1.4.0...v1.5.0
 [v1.4.0]: https://github.com/robertwtucker/kfinderapp-ios/compare/v1.3.0...v1.4.0
 [v1.3.0]: https://github.com/robertwtucker/kfinderapp-ios/compare/v1.2.1...v1.3.0
