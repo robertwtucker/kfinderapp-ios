@@ -21,10 +21,7 @@ KFinder requires iOS 18.0 or later. See the [CHANGELOG](CHANGELOG.md) for releas
 
 ## Screenshots
 
-<img src="assets/screenshots/home.png" alt="Home" width="200">
-<img src="assets/screenshots/food-search.png" alt="Food search" width="200">
-<img src="assets/screenshots/food-details.png" alt="Food details" width="200">
-<img src="assets/screenshots/add-reminder.png" alt="Add a test reminder" width="200">
+<img src="assets/screenshots/home.png" alt="Home" width="200"> <img src="assets/screenshots/food-search.png" alt="Food search" width="200"> <img src="assets/screenshots/food-details.png" alt="Food details" width="200"> <img src="assets/screenshots/add-reminder.png" alt="Add a test reminder" width="200">
 
 ## Privacy
 
