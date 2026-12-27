@@ -64,8 +64,6 @@ Do **not** chain separate `build` then `build-and-run` unless explicitly request
 
 These were the pre-XcodeBuildMCP commands:
 
-<!-- markdownlint-disable MD013 -->
-
 ```bash
 # Build (requires macOS with Xcode 16+)
 xcodebuild clean build -scheme KFinder -destination 'platform=iOS Simulator,name=iPhone Air,OS=26.2' | xcbeautify
@@ -73,8 +71,6 @@ xcodebuild clean build -scheme KFinder -destination 'platform=iOS Simulator,name
 # Run all tests (package tests via SPM)
 xcodebuild test -scheme KFinder -destination 'platform=iOS Simulator,name=iPhone Air,OS=26.2' | stdbuf -oL xcbeautify
 ```
-
-<!-- markdownlint-enable MD013 -->
 
 Lint and Fastlane remain unchanged:
 

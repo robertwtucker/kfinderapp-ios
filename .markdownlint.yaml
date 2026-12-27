@@ -2,3 +2,12 @@
 # - changelog does this between versions
 MD024:
   siblings_only: true
+
+# MD013/line-length
+# - let paragraphs run on one line instead of wrapping at 80 columns
+MD013: false
+
+# MD033/no-inline-html
+# - README sizes its screenshots with <img width>
+MD033:
+  allowed_elements: [img]
