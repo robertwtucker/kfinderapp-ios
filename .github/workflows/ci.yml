@@ -7,16 +7,42 @@ name: "CI Build"
 on:
   push:
     branches: [master]
+    # Docs, lint and agent config, and the Ruby tooling don't affect the
+    # app build. SwiftLint and CodeQL have their own workflows.
     paths-ignore:
       - "assets/**"
       - "docs/**"
       - "**/*.md"
+      - ".markdownlint.yaml"
+      - ".swiftlint.yml"
+      - ".gitignore"
+      - "LICENSE"
+      - ".mcp.json"
+      - ".claude/**"
+      - ".xcodebuildmcp/**"
+      - "Gemfile"
+      - "Gemfile.lock"
+      - ".bundle/**"
+      - "fastlane/**"
   pull_request:
     branches: [master]
+    # Docs, lint and agent config, and the Ruby tooling don't affect the
+    # app build. SwiftLint and CodeQL have their own workflows.
     paths-ignore:
       - "assets/**"
       - "docs/**"
       - "**/*.md"
+      - ".markdownlint.yaml"
+      - ".swiftlint.yml"
+      - ".gitignore"
+      - "LICENSE"
+      - ".mcp.json"
+      - ".claude/**"
+      - ".xcodebuildmcp/**"
+      - "Gemfile"
+      - "Gemfile.lock"
+      - ".bundle/**"
+      - "fastlane/**"
   schedule:
     - cron: "08 8 * * 0"
 

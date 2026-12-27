@@ -14,11 +14,19 @@ name: "CodeQL Advanced"
 on:
   push:
     branches: ["master"]
-    # Docs-only pushes have nothing for CodeQL to analyze.
+    # Docs, lint and agent config have nothing for CodeQL to analyze. The
+    # Ruby files (Gemfile, fastlane) stay in: CodeQL analyzes Ruby.
     paths-ignore:
       - "assets/**"
       - "docs/**"
       - "**/*.md"
+      - ".markdownlint.yaml"
+      - ".swiftlint.yml"
+      - ".gitignore"
+      - "LICENSE"
+      - ".mcp.json"
+      - ".claude/**"
+      - ".xcodebuildmcp/**"
   pull_request:
     branches: ["master"]
   schedule:
